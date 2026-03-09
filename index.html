@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude for Product Designers — המדריך המלא</title>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <style>
+        :root {
+            --blue-600: #1a73e8;
+            --blue-700: #1967d2;
+            --blue-50: #e8f0fe;
+            --green-600: #1e8e3e;
+            --green-50: #e6f4ea;
+            --yellow-600: #f9ab00;
+            --yellow-50: #fef7e0;
+            --red-600: #d93025;
+            --red-50: #fce8e6;
+            --grey-50: #f8f9fa;
+            --grey-100: #f1f3f4;
+            --grey-200: #e8eaed;
+            --grey-300: #dadce0;
+            --grey-500: #9aa0a6;
+            --grey-700: #5f6368;
+            --grey-800: #3c4043;
+            --grey-900: #202124;
+            --surface: #ffffff;
+            --on-surface: var(--grey-900);
+            --surface-variant: var(--grey-50);
+            --elevation-1: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
+            --elevation-2: 0 1px 2px 0 rgba(60,64,67,.3), 0 2px 6px 2px rgba(60,64,67,.15);
+            --elevation-3: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Heebo', 'Google Sans', 'Roboto', sans-serif;
+            background: var(--grey-50);
+            color: var(--on-surface);
+            line-height: 1.6;
+        }
+
+        /* ── Top Bar ── */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--surface);
+            border-bottom: 1px solid var(--grey-200);
+            padding: 0 24px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .topbar-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--on-surface);
+        }
+        .topbar-logo svg { width: 32px; height: 32px; }
+        .topbar-logo span {
+            font-family: 'Google Sans', 'Heebo', sans-serif;
+            font-size: 20px;
+            font-weight: 500;
+            letter-spacing: -0.3px;
+        }
+        .topbar-search {
+            flex: 1;
+            max-width: 720px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .topbar-search input {
+            width: 100%;
+            height: 46px;
+            border: none;
+            border-radius: 24px;
+            background: var(--grey-100);
+            padding: 0 48px 0 20px;
+            font-size: 16px;
+            font-family: inherit;
+            outline: none;
+            transition: background .2s, box-shadow .2s;
+        }
+        .topbar-search input:focus {
+            background: var(--surface);
+            box-shadow: var(--elevation-2);
+        }
+        .topbar-search .material-icons-outlined {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--grey-500);
+        }
+        .topbar-nav {
+            display: flex;
+            gap: 4px;
+        }
+        .topbar-nav a {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            color: var(--grey-700);
+            transition: background .15s;
+        }
+        .topbar-nav a:hover { background: var(--grey-100); }
+        .topbar-nav a.active {
+            background: var(--blue-50);
+            color: var(--blue-600);
+        }
+
+        /* ── Hero ── */
+        .hero {
+            background: linear-gradient(135deg, #4285f4 0%, #7b68ee 50%, #d4a574 100%);
+            color: white;
+            padding: 80px 24px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-family: 'Google Sans', 'Heebo', sans-serif;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+        }
+        .hero p {
+            font-size: 20px;
+            opacity: .9;
+            max-width: 600px;
+            margin: 0 auto 32px;
+            font-weight: 300;
+        }
+        .hero-chips {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .hero-chip {
+            background: rgba(255,255,255,.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,.3);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background .2s;
+            color: white;
+            text-decoration: none;
+        }
+        .hero-chip:hover { background: rgba(255,255,255,.35); }
+
+        /* ── Container ── */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── Section ── */
+        .section {
+            padding: 48px 0;
+        }
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .section-header .material-icons-outlined {
+            font-size: 28px;
+            color: var(--blue-600);
+        }
+        .section-header h2 {
+            font-family: 'Google Sans', 'Heebo', sans-serif;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        /* ── Card Grid ── */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--grey-200);
+            padding: 24px;
+            transition: box-shadow .2s, border-color .2s;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .card:hover {
+            box-shadow: var(--elevation-2);
+            border-color: var(--blue-600);
+        }
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            font-size: 24px;
+        }
+        .card-icon.blue { background: var(--blue-50); color: var(--blue-600); }
+        .card-icon.green { background: var(--green-50); color: var(--green-600); }
+        .card-icon.yellow { background: var(--yellow-50); color: var(--yellow-600); }
+        .card-icon.red { background: var(--red-50); color: var(--red-600); }
+
+        .card h3 {
+            font-family: 'Google Sans', 'Heebo', sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .card p {
+            color: var(--grey-700);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        .tag {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+        .tag.ux { background: var(--blue-50); color: var(--blue-600); }
+        .tag.ui { background: var(--green-50); color: var(--green-600); }
+        .tag.research { background: var(--yellow-50); color: var(--yellow-600); }
+        .tag.strategy { background: var(--red-50); color: var(--red-600); }
+        .tag.prompt { background: #f3e8fd; color: #7b1fa2; }
+        .tag.workflow { background: #e0f2f1; color: #00695c; }
+
+        /* ── Prompt Library ── */
+        .prompt-card {
+            background: var(--surface);
+            border: 1px solid var(--grey-200);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: box-shadow .2s;
+        }
+        .prompt-card:hover { box-shadow: var(--elevation-1); }
+        .prompt-card-header {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+        .prompt-card-header h4 {
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .prompt-card-body {
+            padding: 0 20px 20px;
+        }
+        .prompt-code {
+            background: var(--grey-900);
+            color: #e8eaed;
+            padding: 16px 20px;
+            border-radius: var(--radius-sm);
+            font-family: 'Google Sans Mono', 'Roboto Mono', monospace;
+            font-size: 13px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            direction: ltr;
+            text-align: left;
+            position: relative;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: var(--grey-800);
+            border: none;
+            color: var(--grey-300);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background .15s;
+        }
+        .copy-btn:hover { background: var(--grey-700); }
+
+        /* ── Workflow Steps ── */
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0;
+            position: relative;
+        }
+        .workflow-step {
+            text-align: center;
+            padding: 24px 16px;
+            position: relative;
+        }
+        .step-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--blue-600);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            margin: 0 auto 12px;
+        }
+        .workflow-step h4 {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        .workflow-step p {
+            font-size: 13px;
+            color: var(--grey-700);
+        }
+        .workflow-connector {
+            position: absolute;
+            top: 44px;
+            right: -20px;
+            font-size: 24px;
+            color: var(--grey-300);
+        }
+
+        /* ── Table ── */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--grey-200);
+        }
+        .comparison-table th {
+            background: var(--grey-50);
+            padding: 14px 20px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--grey-700);
+            text-align: right;
+            border-bottom: 1px solid var(--grey-200);
+        }
+        .comparison-table td {
+            padding: 14px 20px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--grey-100);
+        }
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .comparison-table tr:hover td { background: var(--grey-50); }
+
+        /* ── Footer ── */
+        .footer {
+            background: var(--grey-900);
+            color: var(--grey-300);
+            padding: 48px 24px;
+            margin-top: 48px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer h4 {
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+        .footer ul { list-style: none; }
+        .footer li { margin-bottom: 8px; }
+        .footer a {
+            color: var(--grey-300);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color .15s;
+        }
+        .footer a:hover { color: white; }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--grey-800);
+            font-size: 13px;
+            color: var(--grey-500);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 32px; }
+            .hero p { font-size: 16px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .topbar-nav { display: none; }
+            .topbar-search { max-width: 100%; }
+        }
+
+        /* ── Scroll Smooth ── */
+        html { scroll-behavior: smooth; }
+
+        /* ── Filter Tabs ── */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .filter-tab {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid var(--grey-300);
+            background: var(--surface);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all .15s;
+            font-family: inherit;
+            color: var(--grey-700);
+        }
+        .filter-tab:hover { border-color: var(--blue-600); color: var(--blue-600); }
+        .filter-tab.active {
+            background: var(--blue-600);
+            color: white;
+            border-color: var(--blue-600);
+        }
+
+        /* ── Quick Stats ── */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: -40px 0 32px;
+            position: relative;
+            z-index: 10;
+        }
+        .stat-card {
+            background: var(--surface);
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            box-shadow: var(--elevation-1);
+            text-align: center;
+        }
+        .stat-card .number {
+            font-family: 'Google Sans', 'Heebo', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--blue-600);
+        }
+        .stat-card .label {
+            font-size: 13px;
+            color: var(--grey-700);
+            margin-top: 4px;
+        }
+        @media (max-width: 768px) {
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════ TOP BAR ═══════════ -->
+<header class="topbar">
+    <a href="#" class="topbar-logo">
+        <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#4285f4"/>
+            <path d="M8 16 L16 8 L24 16 L16 24Z" fill="white" opacity=".9"/>
+            <circle cx="16" cy="16" r="4" fill="#4285f4"/>
+        </svg>
+        <span>Claude for Designers</span>
+    </a>
+    <div class="topbar-search">
+        <span class="material-icons-outlined">search</span>
+        <input type="text" placeholder="חיפוש כלים, פרומפטים, תהליכי עבודה..." id="searchInput" oninput="filterCards(this.value)">
+    </div>
+    <nav class="topbar-nav">
+        <a href="#tools" class="active">כלים</a>
+        <a href="#prompts">פרומפטים</a>
+        <a href="#workflows">תהליכים</a>
+        <a href="#resources">משאבים</a>
+    </nav>
+</header>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+    <h1>Claude AI למעצבי מוצר</h1>
+    <p>ערכת הכלים המלאה לשילוב בינה מלאכותית בתהליך העיצוב — מריסרץ' ועד UI מוגמר</p>
+    <div class="hero-chips">
+        <a href="#ux-research" class="hero-chip">🔍 UX Research</a>
+        <a href="#ideation" class="hero-chip">💡 Ideation</a>
+        <a href="#ui-design" class="hero-chip">🎨 UI Design</a>
+        <a href="#copy" class="hero-chip">✍️ UX Writing</a>
+        <a href="#testing" class="hero-chip">🧪 Usability Testing</a>
+        <a href="#strategy" class="hero-chip">📊 Product Strategy</a>
+    </div>
+</section>
+
+<!-- ═══════════ STATS ═══════════ -->
+<div class="container">
+    <div class="stats-bar">
+        <div class="stat-card">
+            <div class="number">24</div>
+            <div class="label">פרומפטים מוכנים</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">6</div>
+            <div class="label">תהליכי עבודה</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">12</div>
+            <div class="label">כלים ושיטות</div>
+        </div>
+        <div class="stat-card">
+            <div class="number">∞</div>
+            <div class="label">אפשרויות עיצוב</div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════ TOOLS SECTION ═══════════ -->
+<section class="section" id="tools">
+    <div class="container">
+        <div class="section-header">
+            <span class="material-icons-outlined">build</span>
+            <h2>ערכת כלים למעצב מוצר</h2>
+        </div>
+        <div class="filter-tabs">
+            <button class="filter-tab active" onclick="filterByCategory('all', this)">הכל</button>
+            <button class="filter-tab" onclick="filterByCategory('ux', this)">UX Research</button>
+            <button class="filter-tab" onclick="filterByCategory('ui', this)">UI Design</button>
+            <button class="filter-tab" onclick="filterByCategory('strategy', this)">אסטרטגיה</button>
+            <button class="filter-tab" onclick="filterByCategory('workflow', this)">תהליכים</button>
+        </div>
+        <div class="card-grid" id="toolsGrid">
+
+            <!-- Card 1 -->
+            <div class="card" data-category="ux" data-search="user research ריסרץ חקר משתמשים פרסונות">
+                <div class="card-icon blue">
+                    <span class="material-icons-outlined">person_search</span>
+                </div>
+                <h3>חקר משתמשים (User Research)</h3>
+                <p>בניית פרסונות, ניתוח ראיונות משתמשים, מיפוי צרכים ו-Pain Points, וסיכום תובנות מחקר אוטומטי.</p>
+                <div class="card-tags">
+                    <span class="tag ux">UX Research</span>
+                    <span class="tag prompt">פרומפטים</span>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card" data-category="ux" data-search="journey map מיפוי מסע לקוח user journey">
+                <div class="card-icon green">
+                    <span class="material-icons-outlined">route</span>
+                </div>
+                <h3>מיפוי מסע משתמש (Journey Map)</h3>
+                <p>יצירת User Journey Maps מפורטים, זיהוי נקודות חיכוך, והצעת הזדמנויות לשיפור חוויית המשתמש.</p>
+                <div class="card-tags">
+                    <span class="tag ux">UX Research</span>
+                    <span class="tag workflow">תהליך</span>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card" data-category="ui" data-search="design system מערכת עיצוב components רכיבים">
+                <div class="card-icon yellow">
+                    <span class="material-icons-outlined">palette</span>
+                </div>
+                <h3>מערכת עיצוב (Design System)</h3>
+                <p>בניית Design Tokens, הגדרת קומפוננטות, תיעוד מערכת עיצוב, ויצירת Guidelines לצוות.</p>
+                <div class="card-tags">
+                    <span class="tag ui">UI Design</span>
+                    <span class="tag workflow">תהליך</span>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card" data-category="ux" data-search="information architecture IA ארכיטקטורת מידע ניווט">
+                <div class="card-icon red">
+                    <span class="material-icons-outlined">account_tree</span>
+                </div>
+                <h3>ארכיטקטורת מידע (IA)</h3>
+                <p>תכנון מבנה מידע, Sitemap, ניווט ראשי ומשני, Card Sorting וארגון תוכן אינטואיטיבי.</p>
+                <div class="card-tags">
+                    <span class="tag ux">UX Research</span>
+                    <span class="tag strategy">אסטרטגיה</span>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card" data-category="ui" data-search="UX writing copy microcopy כתיבה">
+                <div class="card-icon blue">
+                    <span class="material-icons-outlined">edit_note</span>
+                </div>
+                <h3>UX Writing & Microcopy</h3>
+                <p>כתיבת טקסטים לממשק — כפתורים, הודעות שגיאה, Onboarding, Tooltips, ו-Empty States בטון מותאם למותג.</p>
+                <div class="card-tags">
+                    <span class="tag ui">UI Design</span>
+                    <span class="tag prompt">פרומפטים</span>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card" data-category="strategy" data-search="competitive analysis ניתוח מתחרים benchmark">
+                <div class="card-icon green">
+                    <span class="material-icons-outlined">analytics</span>
+                </div>
+                <h3>ניתוח מתחרים (Competitive Analysis)</h3>
+                <p>ניתוח מתחרים מעמיק — השוואת UI Patterns, Feature Matrix, וזיהוי הזדמנויות בשוק.</p>
+                <div class="card-tags">
+                    <span class="tag strategy">אסטרטגיה</span>
+                    <span class="tag research">מחקר</span>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="card" data-category="workflow" data-search="accessibility נגישות a11y WCAG">
+                <div class="card-icon yellow">
+                    <span class="material-icons-outlined">accessibility_new</span>
+                </div>
+                <h3>בדיקות נגישות (Accessibility)</h3>
+                <p>סקירת עמידה בתקני WCAG 2.1, בדיקת ניגודיות צבעים, Alt Text, ושיפור נגישות הממשק.</p>
+                <div class="card-tags">
+                    <span class="tag ui">UI Design</span>
+                    <span class="tag workflow">תהליך</span>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="card" data-category="ux" data-search="usability testing בדיקות שמישות הנחיות">
+                <div class="card-icon red">
+                    <span class="material-icons-outlined">science</span>
+                </div>
+                <h3>בדיקות שמישות (Usability Testing)</h3>
+                <p>בניית תסריטי בדיקה, הכנת מטלות למשתמשים, ניתוח ממצאים, וגיבוש המלצות לשיפור.</p>
+                <div class="card-tags">
+                    <span class="tag ux">UX Research</span>
+                    <span class="tag research">מחקר</span>
+                </div>
+            </div>
+
+            <!-- Card 9 -->
+            <div class="card" data-category="ui" data-search="responsive design רספונסיבי mobile מובייל">
+                <div class="card-icon blue">
+                    <span class="material-icons-outlined">devices</span>
+                </div>
+                <h3>עיצוב רספונסיבי (Responsive)</h3>
+                <p>תכנון Breakpoints, התאמות Mobile-first, Adaptive Layout, ומעברים חלקים בין מסכים.</p>
+                <div class="card-tags">
+                    <span class="tag ui">UI Design</span>
+                    <span class="tag workflow">תהליך</span>
+                </div>
+            </div>
+
+            <!-- Card 10 -->
+            <div class="card" data-category="strategy" data-search="product strategy אסטרטגיה PRD requirements">
+                <div class="card-icon green">
+                    <span class="material-icons-outlined">lightbulb</span>
+                </div>
+                <h3>אסטרטגיית מוצר (Product Strategy)</h3>
+                <p>ניסוח PRD, הגדרת User Stories, תעדוף פיצ'רים, ותרגום דרישות עסקיות לדרישות עיצוב.</p>
+                <div class="card-tags">
+                    <span class="tag strategy">אסטרטגיה</span>
+                    <span class="tag workflow">תהליך</span>
+                </div>
+            </div>
+
+            <!-- Card 11 -->
+            <div class="card" data-category="workflow" data-search="design handoff העברה לפיתוח specs">
+                <div class="card-icon yellow">
+                    <span class="material-icons-outlined">sync_alt</span>
+                </div>
+                <h3>העברה לפיתוח (Design Handoff)</h3>
+                <p>יצירת Specs מפורטים, תיעוד אינטראקציות, הגדרת Edge Cases, ותקשורת ברורה עם מפתחים.</p>
+                <div class="card-tags">
+                    <span class="tag workflow">תהליך</span>
+                    <span class="tag ui">UI Design</span>
+                </div>
+            </div>
+
+            <!-- Card 12 -->
+            <div class="card" data-category="ux" data-search="wireframe wireframing סקיצות low fidelity">
+                <div class="card-icon red">
+                    <span class="material-icons-outlined">draw</span>
+                </div>
+                <h3>Wireframing & Ideation</h3>
+                <p>יצירת Wireframes טקסטואליים, Brain Storming מובנה, Crazy 8s דיגיטלי, ו-Concept Exploration.</p>
+                <div class="card-tags">
+                    <span class="tag ux">UX Research</span>
+                    <span class="tag prompt">פרומפטים</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ PROMPTS LIBRARY ═══════════ -->
+<section class="section" id="prompts" style="background: var(--surface);">
+    <div class="container">
+        <div class="section-header">
+            <span class="material-icons-outlined">auto_awesome</span>
+            <h2>ספריית פרומפטים למעצבי מוצר</h2>
+        </div>
+        <p style="color: var(--grey-700); margin-bottom: 24px;">פרומפטים מוכנים לשימוש — לחץ להעתקה והתאמה לפרויקט שלך</p>
+
+        <div class="card-grid">
+
+            <!-- Prompt 1: Persona -->
+            <div class="prompt-card" id="ux-research">
+                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
+                    <h4>🔍 יצירת פרסונה (User Persona)</h4>
+                    <span class="material-icons-outlined">expand_more</span>
+                </div>
+                <div class="prompt-card-body">
+                    <div class="prompt-code">You are a senior UX researcher. Create a detailed user persona for [product type].
+
+Include:
+- Demographics (age, occupation, tech literacy)
+- Goals & motivations
+- Pain points & frustrations
+- Behavioral patterns
+- A typical day scenario
+- Preferred devices & platforms
+- Quote that represents their mindset
+
+Context: [describe your product and target audience]
+Format: Use a structured template with clear sections.<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
+                </div>
+            </div>
+
+            <!-- Prompt 2: Journey Map -->
+            <div class="prompt-card">
+                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
+                    <h4>🗺️ מיפוי מסע משתמש (Journey Map)</h4>
+                    <span class="material-icons-outlined">expand_more</span>
+                </div>
+                <div class="prompt-card-body">
+                    <div class="prompt-code">Act as a UX designer creating a User Journey Map.
+
+Product: [your product]
+Persona: [persona name/description]
+Scenario: [specific task or goal]
+
+Map the journey through these stages:
+1. Awareness → 2. Consideration → 3. Onboarding → 4. First Use → 5. Regular Use → 6. Advocacy
+
+For each stage provide:
+- User actions
+- Thoughts & emotions (😊😐😤)
+- Touchpoints
+- Pain points
+- Opportunities for improvement
+
+Output as a structured table.<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
+                </div>
+            </div>
+
+            <!-- Prompt 3: Microcopy -->
+            <div class="prompt-card" id="copy">
+                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
+                    <h4>✍️ UX Writing — הודעות שגיאה</h4>
+                    <span class="material-icons-outlined">expand_more</span>
+                </div>
+                <div class="prompt-card-body">
+                    <div class="prompt-code">You are a UX writer for [brand name].
+
+Brand voice: [friendly/professional/playful/minimal]
+Language: Hebrew (RTL interface)
+
+Write microcopy for these UI states:
+1. Empty state — [screen name]
+2. Error messages — [form/action type]
+3. Success confirmation — [action completed]
+4. Loading state — [what's loading]
+5. Tooltip — [feature to explain]
+6. CTA buttons — [desired actions]
+
+Guidelines:
+- Keep it concise (max 2 lines)
+- Use active voice
+- Be helpful, not blaming
+- Include an actionable next step<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
+                </div>
+            </div>
+
+            <!-- Prompt 4: Design Critique -->
+            <div class="prompt-card">
+                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
+                    <h4>🎯 ביקורת עיצוב (Design Critique)</h4>
+                    <span class="material-icons-outlined">expand_more</span>
+                </div>
+                <div class="prompt-card-body">
+                    <div class="prompt-code">Act as a senior product designer doing a design critique.
+
+Review this design based on:
+1. Usability (Nielsen's 10 heuristics)
+2. Visual hierarchy & layout
+3. Accessibility (WCAG 2.1 AA)
+4. Consistency with design system
+5. Mobile responsiveness
+6. Interaction patterns
+
+Design description: [describe the screen/flow]
+Target users: [who are they]
+Platform: [web/iOS/Android]
+
+For each finding:
+- Severity: 🔴 Critical / 🟡 Major / 🟢 Minor
+- Problem description
+- Suggested fix
+- Best practice reference<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
+                </div>
+            </div>
+
+            <!-- Prompt 5: Competitive Analysis -->
+            <div class="prompt-card">
+                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
+                    <h4>📊 ניתוח מתחרים (UX Benchmark)</h4>
+                    <span class="material-icons-outlined">expand_more</span>
+                </div>
+                <div class="prompt-card-body">
+                    <div class="prompt-code">Perform a UX competitive analysis.
+
+My product: [description]
+Competitors to analyze: [list 3-5 competitors]
+
+Compare across these dimensions:
+1. Onboarding experience
+2. Core feature UX
+3. Navigation patterns
+4. Visual design quality
+5. Mobile experience
+6. Accessibility
+7. Unique UX innovations
+
+Output:
+- Comparison matrix (table format)
+- Key UX patterns used by each
+- Gaps & opportunities for differentiation
+- Top 3 actionable recommendations<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
+                </div>
+            </div>
+
+            <!-- Prompt 6: Design System -->
+            <div class="prompt-card">
+                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
+                    <h4>🎨 הגדרת Design Tokens</h4>
+                    <span class="material-icons-outlined">expand_more</span>
+                </div>
+                <div class="prompt-card-body">
+                    <div class="prompt-code">Create a Design Token specification for [product name].
+
+Brand colors: [primary, secondary]
+Style: [modern/corporate/playful]
+
+Generate tokens for:
+1. Colors (primary, secondary, semantic, neutral)
+2. Typography (scale, weights, line-heights)
+3. Spacing (4px grid system)
+4. Border radius
+5. Shadows/Elevation
+6. Breakpoints
+
+Output format: JSON structure compatible
+with Style Dictionary / Figma Tokens.
+
+Include dark mode variants.<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
+                </div>
+            </div>
+
+            <!-- Prompt 7: User Stories -->
+            <div class="prompt-card">
+                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
+                    <h4>📋 כתיבת User Stories</h4>
+                    <span class="material-icons-outlined">expand_more</span>
+                </div>
+                <div class="prompt-card-body">
+                    <div class="prompt-code">Write user stories for [feature name].
+
+Product: [description]
+Users: [user types/personas]
+
+For each story provide:
+- User story: "As a [user], I want to [action], so that [benefit]"
+- Acceptance criteria (Given/When/Then)
+- UI requirements
+- Edge cases to consider
+- Priority: Must/Should/Could/Won't
+
+Group stories by epic/theme.
+Include both happy path and error scenarios.<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
+                </div>
+            </div>
+
+            <!-- Prompt 8: Accessibility -->
+            <div class="prompt-card" id="testing">
+                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
+                    <h4>♿ בדיקת נגישות (A11y Audit)</h4>
+                    <span class="material-icons-outlined">expand_more</span>
+                </div>
+                <div class="prompt-card-body">
+                    <div class="prompt-code">Perform an accessibility audit for [screen/component].
+
+Check against WCAG 2.1 Level AA:
+1. Color contrast ratios (4.5:1 text, 3:1 UI)
+2. Keyboard navigation & focus management
+3. Screen reader compatibility
+4. Touch target sizes (min 44x44px)
+5. Alt text for images
+6. Form labels & error handling
+7. Motion & animation preferences
+8. RTL/LTR support
+
+Current implementation: [describe the UI]
+
+Output:
+- Pass/Fail per criterion
+- Specific violations found
+- Fix recommendations with code snippets
+- Testing tools to verify fixes<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ WORKFLOWS ═══════════ -->
+<section class="section" id="workflows">
+    <div class="container">
+        <div class="section-header">
+            <span class="material-icons-outlined">conversion_path</span>
+            <h2>תהליכי עבודה עם Claude</h2>
+        </div>
+
+        <!-- Workflow 1: Design Sprint with AI -->
+        <div class="card" style="margin-bottom: 24px; cursor: default;">
+            <h3 style="margin-bottom: 20px;">🚀 Design Sprint עם AI — תהליך 5 ימים</h3>
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <h4>הבנה (Understand)</h4>
+                    <p>הגדר את הבעיה עם Claude — ניתוח מתחרים, מיפוי Pain Points, הגדרת HMW</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <h4>סקיצה (Sketch)</h4>
+                    <p>Brainstorming מובנה — Claude מייצר רעיונות, אתה מסנן ומשרטט</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <h4>החלטה (Decide)</h4>
+                    <p>השתמש ב-Claude לניתוח Pros/Cons, Effort-Impact Matrix, ותעדוף</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <h4>אב-טיפוס (Prototype)</h4>
+                    <p>Claude כותב Copy, מגדיר Flows, ומייצר HTML/CSS לפרוטוטייפ מהיר</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">5</div>
+                    <h4>בדיקה (Test)</h4>
+                    <p>Claude מכין תסריטי בדיקה, מנתח תגובות, ומסכם תובנות</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workflow 2: Design to Dev -->
+        <div class="card" style="cursor: default;">
+            <h3 style="margin-bottom: 20px;">🔄 מעיצוב לפיתוח — Design-to-Dev Pipeline</h3>
+            <div class="comparison-table" style="border: none;">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>שלב</th>
+                            <th>מה Claude עושה</th>
+                            <th>פרומפט לדוגמה</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>1. עיצוב</strong></td>
+                            <td>מייצר Design Tokens, מגדיר Component API</td>
+                            <td dir="ltr" style="font-size:13px">"Generate design tokens from this color palette..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>2. תיעוד</strong></td>
+                            <td>כותב Specs, מתעד States ו-Variants</td>
+                            <td dir="ltr" style="font-size:13px">"Document all states for this button component..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>3. Handoff</strong></td>
+                            <td>יוצר Checklist, מגדיר Edge Cases</td>
+                            <td dir="ltr" style="font-size:13px">"Create a dev handoff checklist for this feature..."</td>
+                        </tr>
+                        <tr>
+                            <td><strong>4. QA</strong></td>
+                            <td>בודק עמידה בעיצוב, נגישות, רספונסיביות</td>
+                            <td dir="ltr" style="font-size:13px">"Review this implementation against the design spec..."</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ BEST PRACTICES ═══════════ -->
+<section class="section" id="ideation" style="background: var(--surface);">
+    <div class="container">
+        <div class="section-header">
+            <span class="material-icons-outlined">tips_and_updates</span>
+            <h2>טיפים ו-Best Practices</h2>
+        </div>
+        <div class="card-grid">
+            <div class="card" style="border-right: 4px solid var(--blue-600); cursor: default;">
+                <h3>🎯 הגדר הקשר ברור</h3>
+                <p>תמיד ספק ל-Claude את ההקשר: מי המשתמשים, מה המוצר, מה השלב בתהליך. ככל שההקשר מדויק יותר — התוצאה טובה יותר.</p>
+            </div>
+            <div class="card" style="border-right: 4px solid var(--green-600); cursor: default;">
+                <h3>🔄 עבוד באיטרציות</h3>
+                <p>אל תצפה לתוצאה מושלמת בפעם הראשונה. השתמש בתגובה של Claude כבסיס, וחדד עם Follow-up Prompts ספציפיים.</p>
+            </div>
+            <div class="card" style="border-right: 4px solid var(--yellow-600); cursor: default;">
+                <h3>📐 שלב את הידע שלך</h3>
+                <p>Claude הוא כלי, לא מחליף. הוסף את הניסיון המקצועי שלך, הכרת המשתמשים, וההבנה העסקית כדי לקבל תוצאה ייחודית.</p>
+            </div>
+            <div class="card" style="border-right: 4px solid var(--red-600); cursor: default;">
+                <h3>📋 השתמש בתבניות</h3>
+                <p>בנה ספרייה של פרומפטים שעובדים לך. התאם, שפר, ושתף עם הצוות. פרומפט טוב הוא Asset שמשתפר עם הזמן.</p>
+            </div>
+            <div class="card" style="border-right: 4px solid #7b1fa2; cursor: default;">
+                <h3>🌐 חשוב RTL מההתחלה</h3>
+                <p>כשעובדים בעברית, ודא שהפלט תומך ב-RTL. בקש מ-Claude לייצר תוכן בעברית עם התייחסות לכיווניות הממשק.</p>
+            </div>
+            <div class="card" style="border-right: 4px solid #00695c; cursor: default;">
+                <h3>⚡ אוטומציה של Repetitive Tasks</h3>
+                <p>השתמש ב-Claude למשימות חוזרות: כתיבת Alt Text, יצירת מצבי שגיאה, תרגום Copy, ותיעוד Components.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ RESOURCES ═══════════ -->
+<section class="section" id="resources">
+    <div class="container">
+        <div class="section-header">
+            <span class="material-icons-outlined">school</span>
+            <h2>משאבים ולמידה</h2>
+        </div>
+        <div class="card-grid">
+            <div class="card" data-search="models comparison השוואה מודלים">
+                <div class="card-icon blue">
+                    <span class="material-icons-outlined">compare</span>
+                </div>
+                <h3>השוואת מודלים למעצבים</h3>
+                <p>Claude Opus לניתוח מעמיק ומחקר, Sonnet לעבודה יומיומית ומהירה, Haiku למשימות Copy קצרות. בחר מודל לפי המשימה.</p>
+                <div class="card-tags">
+                    <span class="tag strategy">אסטרטגיה</span>
+                </div>
+            </div>
+            <div class="card" data-search="figma plugins integration אינטגרציה">
+                <div class="card-icon green">
+                    <span class="material-icons-outlined">extension</span>
+                </div>
+                <h3>שילוב עם כלי עיצוב</h3>
+                <p>חיבור Claude ל-Figma, Framer, ו-Webflow. שימוש ב-API ליצירת Plugins מותאמים וזרימות עבודה אוטומטיות.</p>
+                <div class="card-tags">
+                    <span class="tag workflow">תהליך</span>
+                </div>
+            </div>
+            <div class="card" data-search="team collaboration צוות שיתוף">
+                <div class="card-icon yellow">
+                    <span class="material-icons-outlined">groups</span>
+                </div>
+                <h3>עבודת צוות עם AI</h3>
+                <p>שיתוף פרומפטים בצוות, בניית Prompt Library משותפת, קביעת סטנדרטים, ו-Design Reviews עם Claude.</p>
+                <div class="card-tags">
+                    <span class="tag workflow">תהליך</span>
+                    <span class="tag strategy">אסטרטגיה</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h4>כלים</h4>
+            <ul>
+                <li><a href="#tools">חקר משתמשים</a></li>
+                <li><a href="#tools">מערכת עיצוב</a></li>
+                <li><a href="#tools">UX Writing</a></li>
+                <li><a href="#tools">בדיקות נגישות</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>פרומפטים</h4>
+            <ul>
+                <li><a href="#prompts">יצירת פרסונה</a></li>
+                <li><a href="#prompts">מסע משתמש</a></li>
+                <li><a href="#prompts">ביקורת עיצוב</a></li>
+                <li><a href="#prompts">ניתוח מתחרים</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>תהליכים</h4>
+            <ul>
+                <li><a href="#workflows">Design Sprint</a></li>
+                <li><a href="#workflows">Design to Dev</a></li>
+                <li><a href="#workflows">Accessibility Audit</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>קישורים</h4>
+            <ul>
+                <li><a href="https://claude.ai" target="_blank">Claude AI</a></li>
+                <li><a href="https://docs.anthropic.com" target="_blank">Anthropic Docs</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        Claude for Product Designers — נבנה עם ❤️ למעצבי מוצר
+    </div>
+</footer>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script>
+    // Search / Filter
+    function filterCards(query) {
+        const q = query.toLowerCase();
+        document.querySelectorAll('.card[data-search]').forEach(card => {
+            const searchText = (card.dataset.search + ' ' + card.textContent).toLowerCase();
+            card.style.display = searchText.includes(q) ? '' : 'none';
+        });
+    }
+
+    // Category Filter
+    function filterByCategory(category, btn) {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('#toolsGrid .card').forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // Copy Prompt
+    function copyPrompt(btn) {
+        const code = btn.parentElement;
+        const text = code.textContent.replace('העתק', '').trim();
+        navigator.clipboard.writeText(text).then(() => {
+            btn.textContent = 'הועתק! ✓';
+            setTimeout(() => btn.textContent = 'העתק', 2000);
+        });
+    }
+
+    // Prompt card toggle
+    document.querySelectorAll('.prompt-card').forEach(card => {
+        card.classList.add('open');
+    });
+</script>
+
+</body>
+</html>
