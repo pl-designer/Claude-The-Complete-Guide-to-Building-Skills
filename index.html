@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Claude for Product Designers — המדריך המלא</title>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@300;400;500;700&family=Heebo:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <title>בניית Skills ל-Claude — המדריך המלא למעצבי מוצר</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
     <style>
         :root {
@@ -13,10 +13,14 @@
             --blue-50: #e8f0fe;
             --green-600: #1e8e3e;
             --green-50: #e6f4ea;
-            --yellow-600: #f9ab00;
+            --yellow-700: #e37400;
             --yellow-50: #fef7e0;
             --red-600: #d93025;
             --red-50: #fce8e6;
+            --purple-600: #7b1fa2;
+            --purple-50: #f3e8fd;
+            --teal-600: #00695c;
+            --teal-50: #e0f2f1;
             --grey-50: #f8f9fa;
             --grey-100: #f1f3f4;
             --grey-200: #e8eaed;
@@ -26,1171 +30,1165 @@
             --grey-800: #3c4043;
             --grey-900: #202124;
             --surface: #ffffff;
-            --on-surface: var(--grey-900);
-            --surface-variant: var(--grey-50);
             --elevation-1: 0 1px 2px 0 rgba(60,64,67,.3), 0 1px 3px 1px rgba(60,64,67,.15);
             --elevation-2: 0 1px 2px 0 rgba(60,64,67,.3), 0 2px 6px 2px rgba(60,64,67,.15);
-            --elevation-3: 0 1px 3px 0 rgba(60,64,67,.3), 0 4px 8px 3px rgba(60,64,67,.15);
+            --radius-xl: 24px;
             --radius-lg: 16px;
             --radius-md: 12px;
             --radius-sm: 8px;
         }
-
         * { margin: 0; padding: 0; box-sizing: border-box; }
-
         body {
-            font-family: 'Heebo', 'Google Sans', 'Roboto', sans-serif;
+            font-family: 'Heebo', sans-serif;
             background: var(--grey-50);
-            color: var(--on-surface);
-            line-height: 1.6;
+            color: var(--grey-900);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* ── Top Bar ── */
+        /* ── TOP BAR ── */
         .topbar {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: var(--surface);
+            position: sticky; top: 0; z-index: 100;
+            background: rgba(255,255,255,.92);
+            backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--grey-200);
-            padding: 0 24px;
             height: 64px;
-            display: flex;
-            align-items: center;
+            display: flex; align-items: center;
+            padding: 0 24px;
             gap: 16px;
         }
-        .topbar-logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            color: var(--on-surface);
+        .topbar-brand {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; color: var(--grey-900);
+            flex-shrink: 0;
         }
-        .topbar-logo svg { width: 32px; height: 32px; }
-        .topbar-logo span {
-            font-family: 'Google Sans', 'Heebo', sans-serif;
-            font-size: 20px;
-            font-weight: 500;
-            letter-spacing: -0.3px;
-        }
+        .topbar-brand svg { width: 32px; height: 32px; }
+        .topbar-brand span { font-size: 18px; font-weight: 700; letter-spacing: -.3px; }
         .topbar-search {
-            flex: 1;
-            max-width: 720px;
-            margin: 0 auto;
-            position: relative;
+            flex: 1; max-width: 600px; margin: 0 auto; position: relative;
         }
         .topbar-search input {
-            width: 100%;
-            height: 46px;
-            border: none;
-            border-radius: 24px;
-            background: var(--grey-100);
-            padding: 0 48px 0 20px;
-            font-size: 16px;
-            font-family: inherit;
-            outline: none;
+            width: 100%; height: 44px; border: none; border-radius: 22px;
+            background: var(--grey-100); padding: 0 44px 0 20px;
+            font: 15px 'Heebo', sans-serif; outline: none;
             transition: background .2s, box-shadow .2s;
         }
-        .topbar-search input:focus {
-            background: var(--surface);
-            box-shadow: var(--elevation-2);
-        }
+        .topbar-search input:focus { background: #fff; box-shadow: var(--elevation-2); }
         .topbar-search .material-icons-outlined {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--grey-500);
+            position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+            color: var(--grey-500); font-size: 20px;
         }
-        .topbar-nav {
-            display: flex;
-            gap: 4px;
-        }
+        .topbar-nav { display: flex; gap: 2px; flex-shrink: 0; }
         .topbar-nav a {
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 500;
-            text-decoration: none;
-            color: var(--grey-700);
-            transition: background .15s;
+            padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;
+            text-decoration: none; color: var(--grey-700); transition: background .15s;
         }
         .topbar-nav a:hover { background: var(--grey-100); }
-        .topbar-nav a.active {
-            background: var(--blue-50);
-            color: var(--blue-600);
-        }
+        .topbar-nav a.active { background: var(--blue-50); color: var(--blue-600); }
 
-        /* ── Hero ── */
+        /* ── HERO ── */
         .hero {
-            background: linear-gradient(135deg, #4285f4 0%, #7b68ee 50%, #d4a574 100%);
-            color: white;
-            padding: 80px 24px;
-            text-align: center;
+            background: linear-gradient(135deg, #1a73e8 0%, #7b68ee 45%, #d4a574 100%);
+            color: #fff; padding: 72px 24px 88px; text-align: center;
         }
-        .hero h1 {
-            font-family: 'Google Sans', 'Heebo', sans-serif;
-            font-size: 48px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            letter-spacing: -1px;
+        .hero-badge {
+            display: inline-block; background: rgba(255,255,255,.18);
+            backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.25);
+            padding: 6px 18px; border-radius: 20px; font-size: 13px; font-weight: 500;
+            margin-bottom: 20px;
         }
-        .hero p {
-            font-size: 20px;
-            opacity: .9;
-            max-width: 600px;
-            margin: 0 auto 32px;
-            font-weight: 300;
+        .hero h1 { font-size: 44px; font-weight: 800; letter-spacing: -1.5px; margin-bottom: 14px; }
+        .hero p { font-size: 19px; opacity: .92; max-width: 640px; margin: 0 auto 28px; font-weight: 300; }
+        .hero-nav { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .hero-nav a {
+            background: rgba(255,255,255,.18); backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,.25); padding: 8px 20px;
+            border-radius: 20px; font-size: 13px; font-weight: 500;
+            color: #fff; text-decoration: none; transition: background .2s;
         }
-        .hero-chips {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .hero-chip {
-            background: rgba(255,255,255,.2);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255,255,255,.3);
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: background .2s;
-            color: white;
-            text-decoration: none;
-        }
-        .hero-chip:hover { background: rgba(255,255,255,.35); }
+        .hero-nav a:hover { background: rgba(255,255,255,.32); }
 
-        /* ── Container ── */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
+        /* ── CONTAINER ── */
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-        /* ── Section ── */
-        .section {
-            padding: 48px 0;
+        /* ── STATS BAR ── */
+        .stats-bar {
+            display: grid; grid-template-columns: repeat(4,1fr); gap: 14px;
+            margin: -36px 0 40px; position: relative; z-index: 10;
         }
-        .section-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 24px;
-        }
-        .section-header .material-icons-outlined {
-            font-size: 28px;
-            color: var(--blue-600);
-        }
-        .section-header h2 {
-            font-family: 'Google Sans', 'Heebo', sans-serif;
-            font-size: 24px;
-            font-weight: 500;
-        }
+        .stat { background: #fff; border-radius: var(--radius-md); padding: 18px; box-shadow: var(--elevation-1); text-align: center; }
+        .stat .num { font-size: 30px; font-weight: 800; color: var(--blue-600); }
+        .stat .lbl { font-size: 12px; color: var(--grey-700); margin-top: 2px; }
 
-        /* ── Card Grid ── */
-        .card-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-            gap: 16px;
+        /* ── SECTION ── */
+        .section { padding: 48px 0; }
+        .section-head {
+            display: flex; align-items: center; gap: 10px; margin-bottom: 8px;
         }
+        .section-head .material-icons-outlined { font-size: 26px; color: var(--blue-600); }
+        .section-head h2 { font-size: 22px; font-weight: 700; }
+        .section-sub { color: var(--grey-700); font-size: 14px; margin-bottom: 24px; }
+
+        /* ── CARD GRID ── */
+        .grid { display: grid; gap: 14px; }
+        .grid-3 { grid-template-columns: repeat(auto-fill, minmax(320px,1fr)); }
+        .grid-2 { grid-template-columns: repeat(auto-fill, minmax(480px,1fr)); }
+
+        /* ── CARD ── */
         .card {
-            background: var(--surface);
-            border-radius: var(--radius-lg);
-            border: 1px solid var(--grey-200);
-            padding: 24px;
+            background: #fff; border-radius: var(--radius-lg);
+            border: 1px solid var(--grey-200); padding: 24px;
             transition: box-shadow .2s, border-color .2s;
-            cursor: pointer;
-            text-decoration: none;
-            color: inherit;
-            display: block;
         }
-        .card:hover {
-            box-shadow: var(--elevation-2);
-            border-color: var(--blue-600);
-        }
+        .card:hover { box-shadow: var(--elevation-2); border-color: var(--blue-600); }
         .card-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: var(--radius-md);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 16px;
-            font-size: 24px;
+            width: 44px; height: 44px; border-radius: var(--radius-md);
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 14px; font-size: 22px;
         }
         .card-icon.blue { background: var(--blue-50); color: var(--blue-600); }
         .card-icon.green { background: var(--green-50); color: var(--green-600); }
-        .card-icon.yellow { background: var(--yellow-50); color: var(--yellow-600); }
+        .card-icon.yellow { background: var(--yellow-50); color: var(--yellow-700); }
         .card-icon.red { background: var(--red-50); color: var(--red-600); }
-
-        .card h3 {
-            font-family: 'Google Sans', 'Heebo', sans-serif;
-            font-size: 18px;
-            font-weight: 500;
-            margin-bottom: 8px;
-        }
-        .card p {
-            color: var(--grey-700);
-            font-size: 14px;
-            line-height: 1.6;
-        }
-        .card-tags {
-            display: flex;
-            gap: 8px;
-            margin-top: 16px;
-            flex-wrap: wrap;
-        }
+        .card-icon.purple { background: var(--purple-50); color: var(--purple-600); }
+        .card-icon.teal { background: var(--teal-50); color: var(--teal-600); }
+        .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+        .card p, .card li { color: var(--grey-700); font-size: 14px; line-height: 1.65; }
+        .card ul { padding-right: 18px; margin-top: 8px; }
+        .card li { margin-bottom: 4px; }
+        .tags { display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
         .tag {
-            font-size: 12px;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-weight: 500;
+            font-size: 11px; padding: 3px 10px; border-radius: 10px; font-weight: 600;
         }
-        .tag.ux { background: var(--blue-50); color: var(--blue-600); }
-        .tag.ui { background: var(--green-50); color: var(--green-600); }
-        .tag.research { background: var(--yellow-50); color: var(--yellow-600); }
-        .tag.strategy { background: var(--red-50); color: var(--red-600); }
-        .tag.prompt { background: #f3e8fd; color: #7b1fa2; }
-        .tag.workflow { background: #e0f2f1; color: #00695c; }
+        .tag-blue { background: var(--blue-50); color: var(--blue-600); }
+        .tag-green { background: var(--green-50); color: var(--green-600); }
+        .tag-purple { background: var(--purple-50); color: var(--purple-600); }
+        .tag-teal { background: var(--teal-50); color: var(--teal-600); }
+        .tag-red { background: var(--red-50); color: var(--red-600); }
+        .tag-yellow { background: var(--yellow-50); color: var(--yellow-700); }
 
-        /* ── Prompt Library ── */
-        .prompt-card {
-            background: var(--surface);
-            border: 1px solid var(--grey-200);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            transition: box-shadow .2s;
-        }
-        .prompt-card:hover { box-shadow: var(--elevation-1); }
-        .prompt-card-header {
-            padding: 16px 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            cursor: pointer;
-        }
-        .prompt-card-header h4 {
-            font-size: 15px;
-            font-weight: 500;
-        }
-        .prompt-card-body {
-            padding: 0 20px 20px;
-        }
-        .prompt-code {
-            background: var(--grey-900);
-            color: #e8eaed;
-            padding: 16px 20px;
-            border-radius: var(--radius-sm);
-            font-family: 'Google Sans Mono', 'Roboto Mono', monospace;
-            font-size: 13px;
-            line-height: 1.7;
-            white-space: pre-wrap;
-            direction: ltr;
-            text-align: left;
-            position: relative;
+        /* ── CODE BLOCK ── */
+        .code-block {
+            background: var(--grey-900); color: #e8eaed;
+            padding: 18px 20px; border-radius: var(--radius-sm);
+            font-family: 'Courier New', monospace; font-size: 13px;
+            line-height: 1.7; white-space: pre-wrap;
+            direction: ltr; text-align: left; position: relative;
+            margin-top: 12px;
         }
         .copy-btn {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            background: var(--grey-800);
-            border: none;
-            color: var(--grey-300);
-            padding: 6px 12px;
-            border-radius: 6px;
-            font-size: 12px;
-            cursor: pointer;
-            font-family: inherit;
-            transition: background .15s;
+            position: absolute; top: 8px; right: 8px;
+            background: var(--grey-800); border: none; color: var(--grey-300);
+            padding: 5px 12px; border-radius: 6px; font-size: 11px;
+            cursor: pointer; font-family: 'Heebo', sans-serif;
         }
         .copy-btn:hover { background: var(--grey-700); }
 
-        /* ── Workflow Steps ── */
-        .workflow-steps {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 0;
-            position: relative;
-        }
-        .workflow-step {
-            text-align: center;
-            padding: 24px 16px;
-            position: relative;
-        }
-        .step-number {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: var(--blue-600);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 18px;
-            margin: 0 auto 12px;
-        }
-        .workflow-step h4 {
-            font-size: 15px;
-            font-weight: 500;
-            margin-bottom: 6px;
-        }
-        .workflow-step p {
-            font-size: 13px;
-            color: var(--grey-700);
-        }
-        .workflow-connector {
-            position: absolute;
-            top: 44px;
-            right: -20px;
-            font-size: 24px;
-            color: var(--grey-300);
-        }
-
-        /* ── Table ── */
-        .comparison-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: var(--surface);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
+        /* ── TABLE ── */
+        .tbl {
+            width: 100%; border-collapse: collapse; background: #fff;
+            border-radius: var(--radius-md); overflow: hidden;
             border: 1px solid var(--grey-200);
         }
-        .comparison-table th {
-            background: var(--grey-50);
-            padding: 14px 20px;
-            font-size: 13px;
-            font-weight: 500;
-            color: var(--grey-700);
-            text-align: right;
+        .tbl th {
+            background: var(--grey-50); padding: 12px 18px; font-size: 13px;
+            font-weight: 600; color: var(--grey-700); text-align: right;
             border-bottom: 1px solid var(--grey-200);
         }
-        .comparison-table td {
-            padding: 14px 20px;
-            font-size: 14px;
-            border-bottom: 1px solid var(--grey-100);
-        }
-        .comparison-table tr:last-child td { border-bottom: none; }
-        .comparison-table tr:hover td { background: var(--grey-50); }
+        .tbl td { padding: 12px 18px; font-size: 14px; border-bottom: 1px solid var(--grey-100); }
+        .tbl tr:last-child td { border: none; }
+        .tbl tr:hover td { background: var(--grey-50); }
 
-        /* ── Footer ── */
+        /* ── STEPS ── */
+        .steps { counter-reset: step; }
+        .step {
+            display: flex; gap: 16px; margin-bottom: 20px;
+            counter-increment: step;
+        }
+        .step::before {
+            content: counter(step);
+            flex-shrink: 0; width: 36px; height: 36px;
+            border-radius: 50%; background: var(--blue-600); color: #fff;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 16px;
+        }
+        .step-content h4 { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+        .step-content p { font-size: 14px; color: var(--grey-700); }
+
+        /* ── CALLOUT ── */
+        .callout {
+            background: var(--blue-50); border-right: 4px solid var(--blue-600);
+            border-radius: var(--radius-sm); padding: 16px 20px;
+            margin: 16px 0; font-size: 14px;
+        }
+        .callout.green { background: var(--green-50); border-color: var(--green-600); }
+        .callout.yellow { background: var(--yellow-50); border-color: var(--yellow-700); }
+        .callout.red { background: var(--red-50); border-color: var(--red-600); }
+        .callout.purple { background: var(--purple-50); border-color: var(--purple-600); }
+
+        /* ── TABS ── */
+        .tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+        .tab-btn {
+            padding: 7px 18px; border-radius: 20px; border: 1px solid var(--grey-300);
+            background: #fff; font: 500 13px 'Heebo',sans-serif;
+            color: var(--grey-700); cursor: pointer; transition: all .15s;
+        }
+        .tab-btn:hover { border-color: var(--blue-600); color: var(--blue-600); }
+        .tab-btn.active { background: var(--blue-600); color: #fff; border-color: var(--blue-600); }
+
+        /* ── ACCORDION ── */
+        .accordion { border: 1px solid var(--grey-200); border-radius: var(--radius-md); background: #fff; margin-bottom: 10px; overflow: hidden; }
+        .accordion-head {
+            padding: 14px 20px; display: flex; align-items: center;
+            justify-content: space-between; cursor: pointer; font-weight: 600; font-size: 15px;
+            transition: background .15s;
+        }
+        .accordion-head:hover { background: var(--grey-50); }
+        .accordion-body { padding: 0 20px 20px; display: none; }
+        .accordion.open .accordion-body { display: block; }
+        .accordion.open .accordion-head .material-icons-outlined { transform: rotate(180deg); }
+
+        /* ── FOOTER ── */
         .footer {
-            background: var(--grey-900);
-            color: var(--grey-300);
-            padding: 48px 24px;
-            margin-top: 48px;
+            background: var(--grey-900); color: var(--grey-300);
+            padding: 40px 24px; margin-top: 48px;
         }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 32px;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        .footer h4 {
-            color: white;
-            font-size: 14px;
-            font-weight: 500;
-            margin-bottom: 16px;
-        }
+        .footer-inner { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 32px; }
+        .footer h4 { color: #fff; font-size: 14px; font-weight: 600; margin-bottom: 12px; }
         .footer ul { list-style: none; }
-        .footer li { margin-bottom: 8px; }
-        .footer a {
-            color: var(--grey-300);
-            text-decoration: none;
-            font-size: 14px;
-            transition: color .15s;
-        }
-        .footer a:hover { color: white; }
-        .footer-bottom {
-            text-align: center;
-            margin-top: 32px;
-            padding-top: 24px;
-            border-top: 1px solid var(--grey-800);
-            font-size: 13px;
-            color: var(--grey-500);
-        }
+        .footer li { margin-bottom: 6px; }
+        .footer a { color: var(--grey-300); text-decoration: none; font-size: 13px; }
+        .footer a:hover { color: #fff; }
+        .footer-bottom { text-align: center; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--grey-800); font-size: 12px; color: var(--grey-500); }
 
-        /* ── Responsive ── */
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 32px; }
+        /* ── RESPONSIVE ── */
+        @media(max-width:768px) {
+            .hero h1 { font-size: 30px; }
             .hero p { font-size: 16px; }
-            .card-grid { grid-template-columns: 1fr; }
+            .stats-bar { grid-template-columns: repeat(2,1fr); }
+            .grid-3, .grid-2 { grid-template-columns: 1fr; }
             .topbar-nav { display: none; }
-            .topbar-search { max-width: 100%; }
         }
-
-        /* ── Scroll Smooth ── */
         html { scroll-behavior: smooth; }
 
-        /* ── Filter Tabs ── */
-        .filter-tabs {
-            display: flex;
-            gap: 8px;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
+        /* ── FILE TREE ── */
+        .file-tree {
+            background: var(--grey-900); color: #a8dab5; font-family: 'Courier New', monospace;
+            padding: 18px 20px; border-radius: var(--radius-sm); font-size: 13px;
+            line-height: 1.8; direction: ltr; text-align: left; margin-top: 12px;
         }
-        .filter-tab {
-            padding: 8px 20px;
-            border-radius: 20px;
-            border: 1px solid var(--grey-300);
-            background: var(--surface);
-            font-size: 14px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all .15s;
-            font-family: inherit;
-            color: var(--grey-700);
-        }
-        .filter-tab:hover { border-color: var(--blue-600); color: var(--blue-600); }
-        .filter-tab.active {
-            background: var(--blue-600);
-            color: white;
-            border-color: var(--blue-600);
-        }
+        .file-tree .comment { color: var(--grey-500); }
 
-        /* ── Quick Stats ── */
-        .stats-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 16px;
-            margin: -40px 0 32px;
-            position: relative;
-            z-index: 10;
-        }
-        .stat-card {
-            background: var(--surface);
-            border-radius: var(--radius-md);
-            padding: 20px 24px;
-            box-shadow: var(--elevation-1);
-            text-align: center;
-        }
-        .stat-card .number {
-            font-family: 'Google Sans', 'Heebo', sans-serif;
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--blue-600);
-        }
-        .stat-card .label {
-            font-size: 13px;
-            color: var(--grey-700);
-            margin-top: 4px;
-        }
-        @media (max-width: 768px) {
-            .stats-bar { grid-template-columns: repeat(2, 1fr); }
-        }
+        /* ── COMPARE BOXES ── */
+        .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+        .compare-box { border-radius: var(--radius-sm); padding: 16px; font-size: 13px; }
+        .compare-box.good { background: var(--green-50); border: 1px solid #1e8e3e44; }
+        .compare-box.bad { background: var(--red-50); border: 1px solid #d9302544; }
+        .compare-box h5 { font-size: 12px; font-weight: 700; margin-bottom: 6px; }
+        .compare-box code { font-family: 'Courier New', monospace; font-size: 12px; display: block; white-space: pre-wrap; direction: ltr; text-align: left; }
+        @media(max-width:600px) { .compare { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 
 <!-- ═══════════ TOP BAR ═══════════ -->
 <header class="topbar">
-    <a href="#" class="topbar-logo">
-        <svg viewBox="0 0 32 32" fill="none">
-            <rect width="32" height="32" rx="8" fill="#4285f4"/>
-            <path d="M8 16 L16 8 L24 16 L16 24Z" fill="white" opacity=".9"/>
-            <circle cx="16" cy="16" r="4" fill="#4285f4"/>
-        </svg>
-        <span>Claude for Designers</span>
+    <a href="#" class="topbar-brand">
+        <svg viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#1a73e8"/><path d="M8 16L16 8l8 8-8 8z" fill="#fff" opacity=".9"/><circle cx="16" cy="16" r="4" fill="#1a73e8"/></svg>
+        <span>Skills Guide</span>
     </a>
     <div class="topbar-search">
         <span class="material-icons-outlined">search</span>
-        <input type="text" placeholder="חיפוש כלים, פרומפטים, תהליכי עבודה..." id="searchInput" oninput="filterCards(this.value)">
+        <input type="text" placeholder="חיפוש בתוכן המדריך..." id="searchInput" oninput="handleSearch(this.value)">
     </div>
     <nav class="topbar-nav">
-        <a href="#tools" class="active">כלים</a>
-        <a href="#prompts">פרומפטים</a>
-        <a href="#workflows">תהליכים</a>
-        <a href="#resources">משאבים</a>
+        <a href="#fundamentals" class="active">יסודות</a>
+        <a href="#planning">תכנון</a>
+        <a href="#structure">מבנה</a>
+        <a href="#patterns">דפוסים</a>
+        <a href="#testing">בדיקות</a>
+        <a href="#distribution">הפצה</a>
     </nav>
 </header>
 
 <!-- ═══════════ HERO ═══════════ -->
 <section class="hero">
-    <h1>Claude AI למעצבי מוצר</h1>
-    <p>ערכת הכלים המלאה לשילוב בינה מלאכותית בתהליך העיצוב — מריסרץ' ועד UI מוגמר</p>
-    <div class="hero-chips">
-        <a href="#ux-research" class="hero-chip">🔍 UX Research</a>
-        <a href="#ideation" class="hero-chip">💡 Ideation</a>
-        <a href="#ui-design" class="hero-chip">🎨 UI Design</a>
-        <a href="#copy" class="hero-chip">✍️ UX Writing</a>
-        <a href="#testing" class="hero-chip">🧪 Usability Testing</a>
-        <a href="#strategy" class="hero-chip">📊 Product Strategy</a>
+    <div class="hero-badge">מבוסס על המדריך הרשמי של Anthropic — מותאם למעצבי מוצר</div>
+    <h1>בניית Skills ל-Claude</h1>
+    <p>המדריך המלא ליצירת Skills — סט הוראות שמלמד את Claude לבצע משימות עיצוב בצורה עקבית ומקצועית</p>
+    <div class="hero-nav">
+        <a href="#fundamentals">יסודות</a>
+        <a href="#planning">תכנון ועיצוב</a>
+        <a href="#structure">מבנה טכני</a>
+        <a href="#patterns">דפוסי עבודה</a>
+        <a href="#testing">בדיקות</a>
+        <a href="#distribution">הפצה</a>
+        <a href="#checklist">צ'קליסט</a>
     </div>
 </section>
 
 <!-- ═══════════ STATS ═══════════ -->
 <div class="container">
     <div class="stats-bar">
-        <div class="stat-card">
-            <div class="number">24</div>
-            <div class="label">פרומפטים מוכנים</div>
-        </div>
-        <div class="stat-card">
-            <div class="number">6</div>
-            <div class="label">תהליכי עבודה</div>
-        </div>
-        <div class="stat-card">
-            <div class="number">12</div>
-            <div class="label">כלים ושיטות</div>
-        </div>
-        <div class="stat-card">
-            <div class="number">∞</div>
-            <div class="label">אפשרויות עיצוב</div>
-        </div>
+        <div class="stat"><div class="num">6</div><div class="lbl">פרקים במדריך</div></div>
+        <div class="stat"><div class="num">5</div><div class="lbl">דפוסי עבודה</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">קטגוריות Skills</div></div>
+        <div class="stat"><div class="num">30'</div><div class="lbl">דקות לבנות Skill ראשון</div></div>
     </div>
 </div>
 
-<!-- ═══════════ TOOLS SECTION ═══════════ -->
-<section class="section" id="tools">
-    <div class="container">
-        <div class="section-header">
-            <span class="material-icons-outlined">build</span>
-            <h2>ערכת כלים למעצב מוצר</h2>
+<!-- ═══════════ CH1: FUNDAMENTALS ═══════════ -->
+<section class="section" id="fundamentals">
+<div class="container">
+    <div class="section-head">
+        <span class="material-icons-outlined">foundation</span>
+        <h2>פרק 1 — יסודות (Fundamentals)</h2>
+    </div>
+    <p class="section-sub">מה זה Skill, איך הוא בנוי, ולמה זה רלוונטי למעצבי מוצר</p>
+
+    <div class="grid grid-2">
+        <!-- What is a Skill -->
+        <div class="card">
+            <div class="card-icon blue"><span class="material-icons-outlined">folder_special</span></div>
+            <h3>מה זה Skill?</h3>
+            <p>Skill הוא תיקייה עם סט הוראות שמלמדת את Claude לטפל במשימות ספציפיות. במקום להסביר מחדש בכל שיחה את ההעדפות, התהליכים והמומחיות שלך — אתה מלמד את Claude פעם אחת ונהנה בכל פעם.</p>
+            <div class="file-tree">your-skill-name/
+├── SKILL.md          <span class="comment"># חובה — קובץ ההוראות הראשי</span>
+├── scripts/          <span class="comment"># אופציונלי — סקריפטים</span>
+├── references/       <span class="comment"># אופציונלי — תיעוד</span>
+└── assets/           <span class="comment"># אופציונלי — תבניות, אייקונים</span></div>
+            <div class="tags">
+                <span class="tag tag-blue">מבנה בסיסי</span>
+            </div>
         </div>
-        <div class="filter-tabs">
-            <button class="filter-tab active" onclick="filterByCategory('all', this)">הכל</button>
-            <button class="filter-tab" onclick="filterByCategory('ux', this)">UX Research</button>
-            <button class="filter-tab" onclick="filterByCategory('ui', this)">UI Design</button>
-            <button class="filter-tab" onclick="filterByCategory('strategy', this)">אסטרטגיה</button>
-            <button class="filter-tab" onclick="filterByCategory('workflow', this)">תהליכים</button>
-        </div>
-        <div class="card-grid" id="toolsGrid">
 
-            <!-- Card 1 -->
-            <div class="card" data-category="ux" data-search="user research ריסרץ חקר משתמשים פרסונות">
-                <div class="card-icon blue">
-                    <span class="material-icons-outlined">person_search</span>
-                </div>
-                <h3>חקר משתמשים (User Research)</h3>
-                <p>בניית פרסונות, ניתוח ראיונות משתמשים, מיפוי צרכים ו-Pain Points, וסיכום תובנות מחקר אוטומטי.</p>
-                <div class="card-tags">
-                    <span class="tag ux">UX Research</span>
-                    <span class="tag prompt">פרומפטים</span>
-                </div>
+        <!-- For Designers -->
+        <div class="card">
+            <div class="card-icon purple"><span class="material-icons-outlined">brush</span></div>
+            <h3>למה זה רלוונטי למעצבי מוצר?</h3>
+            <p>Skills עובדים מצוין עם תהליכים חוזרים:</p>
+            <ul>
+                <li><strong>יצירת עיצובי Frontend</strong> — מ-specs לעיצוב מוגמר</li>
+                <li><strong>מחקר משתמשים</strong> — מתודולוגיה עקבית בכל פרויקט</li>
+                <li><strong>יצירת מסמכים</strong> — לפי Style Guide של הצוות</li>
+                <li><strong>Design System</strong> — תיעוד קומפוננטות אוטומטי</li>
+                <li><strong>תהליכי Handoff</strong> — מעיצוב לפיתוח</li>
+            </ul>
+            <div class="callout purple" style="margin-top:14px">
+                דוגמה: Skill בשם <strong>frontend-design</strong> יוצר "ממשקים ייחודיים, ברמת ייצור גבוהה, עם עיצוב מובחן" — כולל web components, דפים, אפליקציות ופוסטרים.
             </div>
-
-            <!-- Card 2 -->
-            <div class="card" data-category="ux" data-search="journey map מיפוי מסע לקוח user journey">
-                <div class="card-icon green">
-                    <span class="material-icons-outlined">route</span>
-                </div>
-                <h3>מיפוי מסע משתמש (Journey Map)</h3>
-                <p>יצירת User Journey Maps מפורטים, זיהוי נקודות חיכוך, והצעת הזדמנויות לשיפור חוויית המשתמש.</p>
-                <div class="card-tags">
-                    <span class="tag ux">UX Research</span>
-                    <span class="tag workflow">תהליך</span>
-                </div>
+            <div class="tags">
+                <span class="tag tag-purple">למעצבים</span>
             </div>
-
-            <!-- Card 3 -->
-            <div class="card" data-category="ui" data-search="design system מערכת עיצוב components רכיבים">
-                <div class="card-icon yellow">
-                    <span class="material-icons-outlined">palette</span>
-                </div>
-                <h3>מערכת עיצוב (Design System)</h3>
-                <p>בניית Design Tokens, הגדרת קומפוננטות, תיעוד מערכת עיצוב, ויצירת Guidelines לצוות.</p>
-                <div class="card-tags">
-                    <span class="tag ui">UI Design</span>
-                    <span class="tag workflow">תהליך</span>
-                </div>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="card" data-category="ux" data-search="information architecture IA ארכיטקטורת מידע ניווט">
-                <div class="card-icon red">
-                    <span class="material-icons-outlined">account_tree</span>
-                </div>
-                <h3>ארכיטקטורת מידע (IA)</h3>
-                <p>תכנון מבנה מידע, Sitemap, ניווט ראשי ומשני, Card Sorting וארגון תוכן אינטואיטיבי.</p>
-                <div class="card-tags">
-                    <span class="tag ux">UX Research</span>
-                    <span class="tag strategy">אסטרטגיה</span>
-                </div>
-            </div>
-
-            <!-- Card 5 -->
-            <div class="card" data-category="ui" data-search="UX writing copy microcopy כתיבה">
-                <div class="card-icon blue">
-                    <span class="material-icons-outlined">edit_note</span>
-                </div>
-                <h3>UX Writing & Microcopy</h3>
-                <p>כתיבת טקסטים לממשק — כפתורים, הודעות שגיאה, Onboarding, Tooltips, ו-Empty States בטון מותאם למותג.</p>
-                <div class="card-tags">
-                    <span class="tag ui">UI Design</span>
-                    <span class="tag prompt">פרומפטים</span>
-                </div>
-            </div>
-
-            <!-- Card 6 -->
-            <div class="card" data-category="strategy" data-search="competitive analysis ניתוח מתחרים benchmark">
-                <div class="card-icon green">
-                    <span class="material-icons-outlined">analytics</span>
-                </div>
-                <h3>ניתוח מתחרים (Competitive Analysis)</h3>
-                <p>ניתוח מתחרים מעמיק — השוואת UI Patterns, Feature Matrix, וזיהוי הזדמנויות בשוק.</p>
-                <div class="card-tags">
-                    <span class="tag strategy">אסטרטגיה</span>
-                    <span class="tag research">מחקר</span>
-                </div>
-            </div>
-
-            <!-- Card 7 -->
-            <div class="card" data-category="workflow" data-search="accessibility נגישות a11y WCAG">
-                <div class="card-icon yellow">
-                    <span class="material-icons-outlined">accessibility_new</span>
-                </div>
-                <h3>בדיקות נגישות (Accessibility)</h3>
-                <p>סקירת עמידה בתקני WCAG 2.1, בדיקת ניגודיות צבעים, Alt Text, ושיפור נגישות הממשק.</p>
-                <div class="card-tags">
-                    <span class="tag ui">UI Design</span>
-                    <span class="tag workflow">תהליך</span>
-                </div>
-            </div>
-
-            <!-- Card 8 -->
-            <div class="card" data-category="ux" data-search="usability testing בדיקות שמישות הנחיות">
-                <div class="card-icon red">
-                    <span class="material-icons-outlined">science</span>
-                </div>
-                <h3>בדיקות שמישות (Usability Testing)</h3>
-                <p>בניית תסריטי בדיקה, הכנת מטלות למשתמשים, ניתוח ממצאים, וגיבוש המלצות לשיפור.</p>
-                <div class="card-tags">
-                    <span class="tag ux">UX Research</span>
-                    <span class="tag research">מחקר</span>
-                </div>
-            </div>
-
-            <!-- Card 9 -->
-            <div class="card" data-category="ui" data-search="responsive design רספונסיבי mobile מובייל">
-                <div class="card-icon blue">
-                    <span class="material-icons-outlined">devices</span>
-                </div>
-                <h3>עיצוב רספונסיבי (Responsive)</h3>
-                <p>תכנון Breakpoints, התאמות Mobile-first, Adaptive Layout, ומעברים חלקים בין מסכים.</p>
-                <div class="card-tags">
-                    <span class="tag ui">UI Design</span>
-                    <span class="tag workflow">תהליך</span>
-                </div>
-            </div>
-
-            <!-- Card 10 -->
-            <div class="card" data-category="strategy" data-search="product strategy אסטרטגיה PRD requirements">
-                <div class="card-icon green">
-                    <span class="material-icons-outlined">lightbulb</span>
-                </div>
-                <h3>אסטרטגיית מוצר (Product Strategy)</h3>
-                <p>ניסוח PRD, הגדרת User Stories, תעדוף פיצ'רים, ותרגום דרישות עסקיות לדרישות עיצוב.</p>
-                <div class="card-tags">
-                    <span class="tag strategy">אסטרטגיה</span>
-                    <span class="tag workflow">תהליך</span>
-                </div>
-            </div>
-
-            <!-- Card 11 -->
-            <div class="card" data-category="workflow" data-search="design handoff העברה לפיתוח specs">
-                <div class="card-icon yellow">
-                    <span class="material-icons-outlined">sync_alt</span>
-                </div>
-                <h3>העברה לפיתוח (Design Handoff)</h3>
-                <p>יצירת Specs מפורטים, תיעוד אינטראקציות, הגדרת Edge Cases, ותקשורת ברורה עם מפתחים.</p>
-                <div class="card-tags">
-                    <span class="tag workflow">תהליך</span>
-                    <span class="tag ui">UI Design</span>
-                </div>
-            </div>
-
-            <!-- Card 12 -->
-            <div class="card" data-category="ux" data-search="wireframe wireframing סקיצות low fidelity">
-                <div class="card-icon red">
-                    <span class="material-icons-outlined">draw</span>
-                </div>
-                <h3>Wireframing & Ideation</h3>
-                <p>יצירת Wireframes טקסטואליים, Brain Storming מובנה, Crazy 8s דיגיטלי, ו-Concept Exploration.</p>
-                <div class="card-tags">
-                    <span class="tag ux">UX Research</span>
-                    <span class="tag prompt">פרומפטים</span>
-                </div>
-            </div>
-
         </div>
     </div>
+
+    <!-- Core Principles -->
+    <h3 style="margin: 32px 0 16px; font-size: 18px;">עקרונות הליבה</h3>
+    <div class="grid grid-3">
+        <div class="card">
+            <div class="card-icon green"><span class="material-icons-outlined">layers</span></div>
+            <h3>Progressive Disclosure — חשיפה הדרגתית</h3>
+            <p>מערכת שלוש רמות שמצמצמת שימוש בטוקנים:</p>
+            <ul>
+                <li><strong>רמה 1 (YAML)</strong> — נטען תמיד. מספיק כדי ש-Claude ידע מתי להשתמש ב-Skill</li>
+                <li><strong>רמה 2 (SKILL.md)</strong> — נטען כשהמשימה רלוונטית. ההוראות המלאות</li>
+                <li><strong>רמה 3 (קבצים מקושרים)</strong> — Claude טוען רק כשצריך</li>
+            </ul>
+            <div class="tags"><span class="tag tag-green">עיקרון מפתח</span></div>
+        </div>
+        <div class="card">
+            <div class="card-icon teal"><span class="material-icons-outlined">sync</span></div>
+            <h3>Composability — הרכבה</h3>
+            <p>Claude יכול לטעון מספר Skills בו-זמנית. ה-Skill שלך צריך לעבוד טוב ליד אחרים — לא להניח שהוא היכולת היחידה.</p>
+            <div class="tags"><span class="tag tag-teal">עיקרון</span></div>
+        </div>
+        <div class="card">
+            <div class="card-icon yellow"><span class="material-icons-outlined">devices</span></div>
+            <h3>Portability — ניידות</h3>
+            <p>Skills עובדים באופן זהה ב-Claude.ai, Claude Code וב-API. צור Skill פעם אחת — והוא עובד בכל הפלטפורמות.</p>
+            <div class="tags"><span class="tag tag-yellow">עיקרון</span></div>
+        </div>
+    </div>
+
+    <!-- Skills + MCP -->
+    <h3 style="margin: 32px 0 16px; font-size: 18px;">Skills + MCP — הקשר לכלי עיצוב</h3>
+    <div class="card" style="margin-bottom: 14px;">
+        <h3>האנלוגיה של המטבח</h3>
+        <p style="margin-bottom: 14px;">MCP מספק את <strong>המטבח המקצועי</strong> — גישה לכלים, חומרים וציוד (Figma, Linear, Notion...). Skills מספקים את <strong>המתכונים</strong> — הוראות שלב-אחר-שלב ליצירת משהו בעל ערך. ביחד, הם מאפשרים למשתמשים לבצע משימות מורכבות.</p>
+        <table class="tbl">
+            <thead><tr><th>MCP (קישוריות)</th><th>Skills (ידע)</th></tr></thead>
+            <tbody>
+                <tr><td>מחבר את Claude לשירות שלך (Figma, Linear...)</td><td>מלמד את Claude <em>איך</em> להשתמש בשירות ביעילות</td></tr>
+                <tr><td>גישה בזמן אמת לנתונים וכלים</td><td>תופס תהליכי עבודה ו-Best Practices</td></tr>
+                <tr><td><strong>מה</strong> Claude יכול לעשות</td><td><strong>איך</strong> Claude צריך לעשות את זה</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
 </section>
 
-<!-- ═══════════ PROMPTS LIBRARY ═══════════ -->
-<section class="section" id="prompts" style="background: var(--surface);">
-    <div class="container">
-        <div class="section-header">
-            <span class="material-icons-outlined">auto_awesome</span>
-            <h2>ספריית פרומפטים למעצבי מוצר</h2>
+<!-- ═══════════ CH2: PLANNING & DESIGN ═══════════ -->
+<section class="section" id="planning" style="background: var(--surface);">
+<div class="container">
+    <div class="section-head">
+        <span class="material-icons-outlined">design_services</span>
+        <h2>פרק 2 — תכנון ועיצוב (Planning & Design)</h2>
+    </div>
+    <p class="section-sub">התחל עם Use Cases, הגדר קריטריונים להצלחה, ובנה את המבנה</p>
+
+    <!-- Use Cases -->
+    <h3 style="margin-bottom: 16px; font-size: 18px;">שלוש קטגוריות של Skills</h3>
+    <div class="grid grid-3">
+        <div class="card">
+            <div class="card-icon blue"><span class="material-icons-outlined">description</span></div>
+            <h3>קטגוריה 1: יצירת מסמכים ונכסים</h3>
+            <p>יצירת פלט עקבי ואיכותי — מסמכים, מצגות, אפליקציות, עיצובים, קוד.</p>
+            <div class="callout">
+                <strong>דוגמה:</strong> Skill בשם <code>frontend-design</code><br>
+                "צור ממשקי Frontend ייחודיים ברמת ייצור עם איכות עיצוב גבוהה."
+            </div>
+            <p style="margin-top: 10px;"><strong>טכניקות מפתח:</strong></p>
+            <ul>
+                <li>Style guides וסטנדרטים מוטמעים</li>
+                <li>מבני תבניות לפלט עקבי</li>
+                <li>צ'קליסט איכות לפני סיום</li>
+            </ul>
+            <div class="tags"><span class="tag tag-blue">Document & Asset</span></div>
         </div>
-        <p style="color: var(--grey-700); margin-bottom: 24px;">פרומפטים מוכנים לשימוש — לחץ להעתקה והתאמה לפרויקט שלך</p>
-
-        <div class="card-grid">
-
-            <!-- Prompt 1: Persona -->
-            <div class="prompt-card" id="ux-research">
-                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
-                    <h4>🔍 יצירת פרסונה (User Persona)</h4>
-                    <span class="material-icons-outlined">expand_more</span>
-                </div>
-                <div class="prompt-card-body">
-                    <div class="prompt-code">You are a senior UX researcher. Create a detailed user persona for [product type].
-
-Include:
-- Demographics (age, occupation, tech literacy)
-- Goals & motivations
-- Pain points & frustrations
-- Behavioral patterns
-- A typical day scenario
-- Preferred devices & platforms
-- Quote that represents their mindset
-
-Context: [describe your product and target audience]
-Format: Use a structured template with clear sections.<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
-                </div>
+        <div class="card">
+            <div class="card-icon green"><span class="material-icons-outlined">account_tree</span></div>
+            <h3>קטגוריה 2: אוטומציה של תהליכים</h3>
+            <p>תהליכים מרובי-שלבים שנהנים ממתודולוגיה עקבית.</p>
+            <div class="callout green">
+                <strong>דוגמה:</strong> Skill בשם <code>skill-creator</code><br>
+                "מדריך אינטראקטיבי ליצירת Skills חדשים — הגדרת Use Case, Frontmatter, כתיבת הוראות ו-Validation."
             </div>
-
-            <!-- Prompt 2: Journey Map -->
-            <div class="prompt-card">
-                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
-                    <h4>🗺️ מיפוי מסע משתמש (Journey Map)</h4>
-                    <span class="material-icons-outlined">expand_more</span>
-                </div>
-                <div class="prompt-card-body">
-                    <div class="prompt-code">Act as a UX designer creating a User Journey Map.
-
-Product: [your product]
-Persona: [persona name/description]
-Scenario: [specific task or goal]
-
-Map the journey through these stages:
-1. Awareness → 2. Consideration → 3. Onboarding → 4. First Use → 5. Regular Use → 6. Advocacy
-
-For each stage provide:
-- User actions
-- Thoughts & emotions (😊😐😤)
-- Touchpoints
-- Pain points
-- Opportunities for improvement
-
-Output as a structured table.<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
-                </div>
+            <p style="margin-top: 10px;"><strong>טכניקות מפתח:</strong></p>
+            <ul>
+                <li>תהליך שלב-אחר-שלב עם Validation Gates</li>
+                <li>תבניות למבנים נפוצים</li>
+                <li>לולאות שיפור איטרטיביות</li>
+            </ul>
+            <div class="tags"><span class="tag tag-green">Workflow</span></div>
+        </div>
+        <div class="card">
+            <div class="card-icon purple"><span class="material-icons-outlined">hub</span></div>
+            <h3>קטגוריה 3: שיפור MCP</h3>
+            <p>הנחיות תהליך שמשפרות את גישת הכלים ש-MCP מספק.</p>
+            <div class="callout purple">
+                <strong>דוגמה:</strong> Skill מ-Sentry — <code>sentry-code-review</code><br>
+                "מנתח ומתקן באגים ב-Pull Requests באמצעות נתוני Sentry."
             </div>
-
-            <!-- Prompt 3: Microcopy -->
-            <div class="prompt-card" id="copy">
-                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
-                    <h4>✍️ UX Writing — הודעות שגיאה</h4>
-                    <span class="material-icons-outlined">expand_more</span>
-                </div>
-                <div class="prompt-card-body">
-                    <div class="prompt-code">You are a UX writer for [brand name].
-
-Brand voice: [friendly/professional/playful/minimal]
-Language: Hebrew (RTL interface)
-
-Write microcopy for these UI states:
-1. Empty state — [screen name]
-2. Error messages — [form/action type]
-3. Success confirmation — [action completed]
-4. Loading state — [what's loading]
-5. Tooltip — [feature to explain]
-6. CTA buttons — [desired actions]
-
-Guidelines:
-- Keep it concise (max 2 lines)
-- Use active voice
-- Be helpful, not blaming
-- Include an actionable next step<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
-                </div>
-            </div>
-
-            <!-- Prompt 4: Design Critique -->
-            <div class="prompt-card">
-                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
-                    <h4>🎯 ביקורת עיצוב (Design Critique)</h4>
-                    <span class="material-icons-outlined">expand_more</span>
-                </div>
-                <div class="prompt-card-body">
-                    <div class="prompt-code">Act as a senior product designer doing a design critique.
-
-Review this design based on:
-1. Usability (Nielsen's 10 heuristics)
-2. Visual hierarchy & layout
-3. Accessibility (WCAG 2.1 AA)
-4. Consistency with design system
-5. Mobile responsiveness
-6. Interaction patterns
-
-Design description: [describe the screen/flow]
-Target users: [who are they]
-Platform: [web/iOS/Android]
-
-For each finding:
-- Severity: 🔴 Critical / 🟡 Major / 🟢 Minor
-- Problem description
-- Suggested fix
-- Best practice reference<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
-                </div>
-            </div>
-
-            <!-- Prompt 5: Competitive Analysis -->
-            <div class="prompt-card">
-                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
-                    <h4>📊 ניתוח מתחרים (UX Benchmark)</h4>
-                    <span class="material-icons-outlined">expand_more</span>
-                </div>
-                <div class="prompt-card-body">
-                    <div class="prompt-code">Perform a UX competitive analysis.
-
-My product: [description]
-Competitors to analyze: [list 3-5 competitors]
-
-Compare across these dimensions:
-1. Onboarding experience
-2. Core feature UX
-3. Navigation patterns
-4. Visual design quality
-5. Mobile experience
-6. Accessibility
-7. Unique UX innovations
-
-Output:
-- Comparison matrix (table format)
-- Key UX patterns used by each
-- Gaps & opportunities for differentiation
-- Top 3 actionable recommendations<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
-                </div>
-            </div>
-
-            <!-- Prompt 6: Design System -->
-            <div class="prompt-card">
-                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
-                    <h4>🎨 הגדרת Design Tokens</h4>
-                    <span class="material-icons-outlined">expand_more</span>
-                </div>
-                <div class="prompt-card-body">
-                    <div class="prompt-code">Create a Design Token specification for [product name].
-
-Brand colors: [primary, secondary]
-Style: [modern/corporate/playful]
-
-Generate tokens for:
-1. Colors (primary, secondary, semantic, neutral)
-2. Typography (scale, weights, line-heights)
-3. Spacing (4px grid system)
-4. Border radius
-5. Shadows/Elevation
-6. Breakpoints
-
-Output format: JSON structure compatible
-with Style Dictionary / Figma Tokens.
-
-Include dark mode variants.<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
-                </div>
-            </div>
-
-            <!-- Prompt 7: User Stories -->
-            <div class="prompt-card">
-                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
-                    <h4>📋 כתיבת User Stories</h4>
-                    <span class="material-icons-outlined">expand_more</span>
-                </div>
-                <div class="prompt-card-body">
-                    <div class="prompt-code">Write user stories for [feature name].
-
-Product: [description]
-Users: [user types/personas]
-
-For each story provide:
-- User story: "As a [user], I want to [action], so that [benefit]"
-- Acceptance criteria (Given/When/Then)
-- UI requirements
-- Edge cases to consider
-- Priority: Must/Should/Could/Won't
-
-Group stories by epic/theme.
-Include both happy path and error scenarios.<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
-                </div>
-            </div>
-
-            <!-- Prompt 8: Accessibility -->
-            <div class="prompt-card" id="testing">
-                <div class="prompt-card-header" onclick="this.parentElement.classList.toggle('open')">
-                    <h4>♿ בדיקת נגישות (A11y Audit)</h4>
-                    <span class="material-icons-outlined">expand_more</span>
-                </div>
-                <div class="prompt-card-body">
-                    <div class="prompt-code">Perform an accessibility audit for [screen/component].
-
-Check against WCAG 2.1 Level AA:
-1. Color contrast ratios (4.5:1 text, 3:1 UI)
-2. Keyboard navigation & focus management
-3. Screen reader compatibility
-4. Touch target sizes (min 44x44px)
-5. Alt text for images
-6. Form labels & error handling
-7. Motion & animation preferences
-8. RTL/LTR support
-
-Current implementation: [describe the UI]
-
-Output:
-- Pass/Fail per criterion
-- Specific violations found
-- Fix recommendations with code snippets
-- Testing tools to verify fixes<button class="copy-btn" onclick="copyPrompt(this)">העתק</button></div>
-                </div>
-            </div>
-
+            <p style="margin-top: 10px;"><strong>טכניקות מפתח:</strong></p>
+            <ul>
+                <li>תיאום קריאות MCP מרובות ברצף</li>
+                <li>מומחיות תחומית מוטמעת</li>
+                <li>טיפול בשגיאות נפוצות של MCP</li>
+            </ul>
+            <div class="tags"><span class="tag tag-purple">MCP Enhancement</span></div>
         </div>
     </div>
+
+    <!-- Use Case Example -->
+    <h3 style="margin: 32px 0 16px; font-size: 18px;">הגדרת Use Case — דוגמה למעצבים</h3>
+    <div class="card">
+        <div class="code-block">Use Case: Design Sprint Planning
+
+Trigger: User says "help me plan a design sprint"
+         or "set up sprint tasks"
+
+Steps:
+1. Fetch current project status (via Linear/Figma MCP)
+2. Analyze team velocity and capacity
+3. Suggest task prioritization
+4. Create tasks with proper labels and estimates
+
+Result: Fully planned sprint with tasks created<button class="copy-btn" onclick="copyText(this)">העתק</button></div>
+        <div class="callout" style="margin-top: 16px;">
+            <strong>שאלות מנחות:</strong> מה המשתמש רוצה להשיג? אילו תהליכים מרובי-שלבים נדרשים? אילו כלים צריך (מובנים או MCP)? איזה ידע תחומי צריך להיות מוטמע?
+        </div>
+    </div>
+
+    <!-- Success Criteria -->
+    <h3 style="margin: 32px 0 16px; font-size: 18px;">קריטריונים להצלחה</h3>
+    <div class="grid grid-2">
+        <div class="card">
+            <div class="card-icon blue"><span class="material-icons-outlined">speed</span></div>
+            <h3>מדדים כמותיים</h3>
+            <ul>
+                <li><strong>90% Trigger Rate</strong> — ה-Skill מופעל ב-90% מהשאילתות הרלוונטיות</li>
+                <li><strong>השלמה ב-X קריאות כלים</strong> — השווה עם ובלי ה-Skill</li>
+                <li><strong>0 קריאות API כושלות</strong> — עקוב אחרי לוגים</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon green"><span class="material-icons-outlined">psychology</span></div>
+            <h3>מדדים איכותניים</h3>
+            <ul>
+                <li>משתמשים <strong>לא צריכים</strong> להנחות את Claude לשלב הבא</li>
+                <li>תהליכים מסתיימים <strong>ללא תיקון</strong> מהמשתמש</li>
+                <li>תוצאות <strong>עקביות</strong> בין סשנים שונים</li>
+            </ul>
+        </div>
+    </div>
+</div>
 </section>
 
-<!-- ═══════════ WORKFLOWS ═══════════ -->
-<section class="section" id="workflows">
-    <div class="container">
-        <div class="section-header">
-            <span class="material-icons-outlined">conversion_path</span>
-            <h2>תהליכי עבודה עם Claude</h2>
-        </div>
+<!-- ═══════════ CH3: TECHNICAL STRUCTURE ═══════════ -->
+<section class="section" id="structure">
+<div class="container">
+    <div class="section-head">
+        <span class="material-icons-outlined">code</span>
+        <h2>פרק 3 — מבנה טכני (Structure)</h2>
+    </div>
+    <p class="section-sub">YAML Frontmatter, כללים קריטיים, וכתיבת הוראות אפקטיביות</p>
 
-        <!-- Workflow 1: Design Sprint with AI -->
-        <div class="card" style="margin-bottom: 24px; cursor: default;">
-            <h3 style="margin-bottom: 20px;">🚀 Design Sprint עם AI — תהליך 5 ימים</h3>
-            <div class="workflow-steps">
-                <div class="workflow-step">
-                    <div class="step-number">1</div>
-                    <h4>הבנה (Understand)</h4>
-                    <p>הגדר את הבעיה עם Claude — ניתוח מתחרים, מיפוי Pain Points, הגדרת HMW</p>
-                </div>
-                <div class="workflow-step">
-                    <div class="step-number">2</div>
-                    <h4>סקיצה (Sketch)</h4>
-                    <p>Brainstorming מובנה — Claude מייצר רעיונות, אתה מסנן ומשרטט</p>
-                </div>
-                <div class="workflow-step">
-                    <div class="step-number">3</div>
-                    <h4>החלטה (Decide)</h4>
-                    <p>השתמש ב-Claude לניתוח Pros/Cons, Effort-Impact Matrix, ותעדוף</p>
-                </div>
-                <div class="workflow-step">
-                    <div class="step-number">4</div>
-                    <h4>אב-טיפוס (Prototype)</h4>
-                    <p>Claude כותב Copy, מגדיר Flows, ומייצר HTML/CSS לפרוטוטייפ מהיר</p>
-                </div>
-                <div class="workflow-step">
-                    <div class="step-number">5</div>
-                    <h4>בדיקה (Test)</h4>
-                    <p>Claude מכין תסריטי בדיקה, מנתח תגובות, ומסכם תובנות</p>
-                </div>
+    <!-- Critical Rules -->
+    <div class="card" style="margin-bottom: 20px; border-right: 4px solid var(--red-600);">
+        <h3>כללים קריטיים</h3>
+        <div class="grid grid-2" style="margin-top: 12px;">
+            <div>
+                <p><strong>שם קובץ:</strong></p>
+                <ul>
+                    <li>חייב להיות בדיוק <code>SKILL.md</code> (רגיש לרישיות)</li>
+                    <li>לא SKILL.MD, לא skill.md</li>
+                </ul>
             </div>
-        </div>
-
-        <!-- Workflow 2: Design to Dev -->
-        <div class="card" style="cursor: default;">
-            <h3 style="margin-bottom: 20px;">🔄 מעיצוב לפיתוח — Design-to-Dev Pipeline</h3>
-            <div class="comparison-table" style="border: none;">
-                <table class="comparison-table">
-                    <thead>
-                        <tr>
-                            <th>שלב</th>
-                            <th>מה Claude עושה</th>
-                            <th>פרומפט לדוגמה</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>1. עיצוב</strong></td>
-                            <td>מייצר Design Tokens, מגדיר Component API</td>
-                            <td dir="ltr" style="font-size:13px">"Generate design tokens from this color palette..."</td>
-                        </tr>
-                        <tr>
-                            <td><strong>2. תיעוד</strong></td>
-                            <td>כותב Specs, מתעד States ו-Variants</td>
-                            <td dir="ltr" style="font-size:13px">"Document all states for this button component..."</td>
-                        </tr>
-                        <tr>
-                            <td><strong>3. Handoff</strong></td>
-                            <td>יוצר Checklist, מגדיר Edge Cases</td>
-                            <td dir="ltr" style="font-size:13px">"Create a dev handoff checklist for this feature..."</td>
-                        </tr>
-                        <tr>
-                            <td><strong>4. QA</strong></td>
-                            <td>בודק עמידה בעיצוב, נגישות, רספונסיביות</td>
-                            <td dir="ltr" style="font-size:13px">"Review this implementation against the design spec..."</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div>
+                <p><strong>שם תיקייה:</strong></p>
+                <ul>
+                    <li>kebab-case בלבד: <code>notion-project-setup</code></li>
+                    <li>בלי רווחים, קווים תחתונים, או אותיות גדולות</li>
+                </ul>
+            </div>
+            <div>
+                <p><strong>אסור:</strong></p>
+                <ul>
+                    <li>תגיות XML (< >) ב-Frontmatter</li>
+                    <li>"claude" או "anthropic" בשם</li>
+                    <li>README.md בתוך תיקיית ה-Skill</li>
+                </ul>
+            </div>
+            <div>
+                <p><strong>חובה:</strong></p>
+                <ul>
+                    <li>שדה <code>name</code> ב-kebab-case</li>
+                    <li>שדה <code>description</code> עם מה + מתי</li>
+                    <li>עד 1024 תווים ב-description</li>
+                </ul>
             </div>
         </div>
     </div>
+
+    <!-- YAML Frontmatter -->
+    <h3 style="margin-bottom: 16px; font-size: 18px;">YAML Frontmatter — החלק הכי חשוב</h3>
+    <div class="grid grid-2">
+        <div class="card">
+            <h3>פורמט מינימלי נדרש</h3>
+            <div class="code-block">---
+name: your-skill-name
+description: What it does. Use when
+  user asks to [specific phrases].
+---<button class="copy-btn" onclick="copyText(this)">העתק</button></div>
+            <p style="margin-top: 12px;">זה כל מה שצריך כדי להתחיל.</p>
+        </div>
+        <div class="card">
+            <h3>כל השדות האופציונליים</h3>
+            <div class="code-block">---
+name: skill-name
+description: [required]
+license: MIT
+allowed-tools: "Bash(python:*) WebFetch"
+metadata:
+  author: Company Name
+  version: 1.0.0
+  mcp-server: server-name
+  category: productivity
+  tags: [design, ui, automation]
+---<button class="copy-btn" onclick="copyText(this)">העתק</button></div>
+        </div>
+    </div>
+
+    <!-- Description Examples -->
+    <h3 style="margin: 32px 0 16px; font-size: 18px;">כתיבת Description — מה עובד ומה לא</h3>
+    <div class="compare">
+        <div class="compare-box good">
+            <h5>✅ טוב — ספציפי עם Trigger Phrases</h5>
+            <code>Analyzes Figma design files and
+generates developer handoff docs.
+Use when user uploads .fig files,
+asks for "design specs", "component
+documentation", or "design-to-code
+handoff".</code>
+        </div>
+        <div class="compare-box bad">
+            <h5>❌ רע — כללי מדי</h5>
+            <code>Helps with projects.</code>
+            <br><br>
+            <code>Creates sophisticated multi-page
+documentation systems.</code>
+            <br><br>
+            <code>Implements the Project entity
+model with hierarchical
+relationships.</code>
+        </div>
+    </div>
+
+    <!-- Writing Instructions -->
+    <h3 style="margin: 32px 0 16px; font-size: 18px;">כתיבת הוראות אפקטיביות</h3>
+    <div class="card">
+        <h3>מבנה מומלץ ל-SKILL.md</h3>
+        <div class="code-block">---
+name: design-system-docs
+description: Creates design system documentation
+  from Figma components. Use when user says
+  "document components", "design system docs",
+  or "create component specs".
+---
+
+# Design System Documentation
+
+## Instructions
+
+### Step 1: Gather Component Info
+Fetch component list from Figma MCP.
+For each component, extract:
+- Name, description, variants
+- Props and their types
+- Usage guidelines
+
+### Step 2: Generate Documentation
+Use `references/doc-template.md` for structure.
+Include visual examples and code snippets.
+
+### Step 3: Quality Check
+Run `python scripts/validate.py` to verify:
+- All components documented
+- No broken links
+- Consistent formatting
+
+## Examples
+
+Example 1: Button Component
+User says: "Document the button component"
+Actions:
+1. Fetch button variants from Figma
+2. Generate docs with all states
+Result: Complete button documentation
+
+## Troubleshooting
+Error: [Common error message]
+Cause: [Why it happens]
+Solution: [How to fix]<button class="copy-btn" onclick="copyText(this)">העתק</button></div>
+    </div>
+
+    <div class="compare" style="margin-top: 16px;">
+        <div class="compare-box good">
+            <h5>✅ ספציפי ופעולתי</h5>
+            <code>Run `python scripts/validate.py
+--input {filename}` to check format.
+
+If validation fails:
+- Missing required fields →
+  add them to the CSV
+- Invalid date formats →
+  use YYYY-MM-DD</code>
+        </div>
+        <div class="compare-box bad">
+            <h5>❌ מעורפל</h5>
+            <code>Validate the data before
+proceeding.</code>
+            <br><br>
+            <code>Make sure to validate things
+properly.</code>
+        </div>
+    </div>
+</div>
 </section>
 
-<!-- ═══════════ BEST PRACTICES ═══════════ -->
-<section class="section" id="ideation" style="background: var(--surface);">
-    <div class="container">
-        <div class="section-header">
-            <span class="material-icons-outlined">tips_and_updates</span>
-            <h2>טיפים ו-Best Practices</h2>
+<!-- ═══════════ CH4: PATTERNS ═══════════ -->
+<section class="section" id="patterns" style="background: var(--surface);">
+<div class="container">
+    <div class="section-head">
+        <span class="material-icons-outlined">pattern</span>
+        <h2>פרק 4 — דפוסי עבודה (Patterns)</h2>
+    </div>
+    <p class="section-sub">5 דפוסים שעובדים — מתהליכים רציפים ועד מומחיות תחומית</p>
+
+    <div class="callout yellow" style="margin-bottom: 24px;">
+        <strong>Problem-first vs. Tool-first:</strong> כמו Home Depot — אתה יכול להגיע עם בעיה ("צריך לתקן ארון") והעובד מפנה אותך לכלים, או שאתה בוחר מקדחה ושואל איך להשתמש בה. Skills עובדים באותו אופן.
+    </div>
+
+    <!-- Pattern 1 -->
+    <div class="accordion open">
+        <div class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
+            <span>דפוס 1: תזמור תהליך רציף (Sequential Workflow)</span>
+            <span class="material-icons-outlined">expand_more</span>
         </div>
-        <div class="card-grid">
-            <div class="card" style="border-right: 4px solid var(--blue-600); cursor: default;">
-                <h3>🎯 הגדר הקשר ברור</h3>
-                <p>תמיד ספק ל-Claude את ההקשר: מי המשתמשים, מה המוצר, מה השלב בתהליך. ככל שההקשר מדויק יותר — התוצאה טובה יותר.</p>
+        <div class="accordion-body">
+            <p><strong>מתי:</strong> תהליכים מרובי-שלבים בסדר ספציפי</p>
+            <div class="code-block">## Workflow: Design-to-Dev Handoff
+
+### Step 1: Export Design Assets
+Call MCP tool: `export_figma_assets`
+Parameters: file_key, component_ids
+
+### Step 2: Generate Specs
+Call MCP tool: `create_spec_document`
+Wait for: asset export completion
+
+### Step 3: Create Dev Tasks
+Call MCP tool: `create_linear_tasks`
+Parameters: spec_id, assignees
+
+### Step 4: Notify Team
+Call MCP tool: `send_slack_message`
+Channel: #design-handoff<button class="copy-btn" onclick="copyText(this)">העתק</button></div>
+            <p style="margin-top: 10px;"><strong>טכניקות:</strong> סדר שלבים מפורש, תלויות בין שלבים, Validation בכל שלב, הוראות Rollback לכשלונות.</p>
+        </div>
+    </div>
+
+    <!-- Pattern 2 -->
+    <div class="accordion">
+        <div class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
+            <span>דפוס 2: תיאום Multi-MCP (מרובה שירותים)</span>
+            <span class="material-icons-outlined">expand_more</span>
+        </div>
+        <div class="accordion-body">
+            <p><strong>מתי:</strong> תהליכים שחוצים שירותים שונים — למשל Design-to-Development Handoff</p>
+            <div class="code-block">### Phase 1: Design Export (Figma MCP)
+1. Export design assets from Figma
+2. Generate design specifications
+3. Create asset manifest
+
+### Phase 2: Asset Storage (Drive MCP)
+1. Create project folder in Drive
+2. Upload all assets
+3. Generate shareable links
+
+### Phase 3: Task Creation (Linear MCP)
+1. Create development tasks
+2. Attach asset links to tasks
+3. Assign to engineering team
+
+### Phase 4: Notification (Slack MCP)
+1. Post handoff summary to #engineering
+2. Include asset links and task references<button class="copy-btn" onclick="copyText(this)">העתק</button></div>
+            <p style="margin-top: 10px;"><strong>טכניקות:</strong> הפרדת שלבים ברורה, העברת נתונים בין MCPs, Validation לפני מעבר לשלב הבא.</p>
+        </div>
+    </div>
+
+    <!-- Pattern 3 -->
+    <div class="accordion">
+        <div class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
+            <span>דפוס 3: שיפור איטרטיבי (Iterative Refinement)</span>
+            <span class="material-icons-outlined">expand_more</span>
+        </div>
+        <div class="accordion-body">
+            <p><strong>מתי:</strong> איכות הפלט משתפרת עם איטרציות — למשל יצירת דו"חות או עיצובים</p>
+            <div class="code-block">## Iterative Design Report
+
+### Initial Draft
+1. Fetch data via MCP
+2. Generate first draft
+3. Save to temporary file
+
+### Quality Check
+1. Run: `scripts/check_report.py`
+2. Identify issues:
+   - Missing sections
+   - Inconsistent formatting
+   - Data validation errors
+
+### Refinement Loop
+1. Address each identified issue
+2. Regenerate affected sections
+3. Re-validate
+4. Repeat until quality threshold met
+
+### Finalization
+1. Apply final formatting
+2. Generate summary
+3. Save final version<button class="copy-btn" onclick="copyText(this)">העתק</button></div>
+        </div>
+    </div>
+
+    <!-- Pattern 4 -->
+    <div class="accordion">
+        <div class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
+            <span>דפוס 4: בחירת כלי לפי הקשר (Context-Aware)</span>
+            <span class="material-icons-outlined">expand_more</span>
+        </div>
+        <div class="accordion-body">
+            <p><strong>מתי:</strong> אותה תוצאה, כלים שונים לפי הקשר</p>
+            <div class="code-block">## Smart Asset Storage
+
+### Decision Tree
+1. Check file type and size
+2. Determine best storage:
+   - Large files (>10MB): Cloud storage MCP
+   - Collaborative docs: Notion/Docs MCP
+   - Code files: GitHub MCP
+   - Temporary files: Local storage
+
+### Execute Storage
+Based on decision:
+- Call appropriate MCP tool
+- Apply service-specific metadata
+- Generate access link
+
+### Provide Context to User
+Explain why that storage was chosen<button class="copy-btn" onclick="copyText(this)">העתק</button></div>
+        </div>
+    </div>
+
+    <!-- Pattern 5 -->
+    <div class="accordion">
+        <div class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
+            <span>דפוס 5: מומחיות תחומית (Domain Intelligence)</span>
+            <span class="material-icons-outlined">expand_more</span>
+        </div>
+        <div class="accordion-body">
+            <p><strong>מתי:</strong> ה-Skill מוסיף ידע מתמחה מעבר לגישה לכלים — למשל נגישות, Design Standards</p>
+            <div class="code-block">## Accessibility Audit Skill
+
+### Before Implementation (A11y Check)
+1. Fetch component details via MCP
+2. Apply accessibility rules:
+   - Check color contrast (WCAG 2.1)
+   - Verify keyboard navigation
+   - Assess touch target sizes
+3. Document compliance decision
+
+### Implementation
+IF compliance passed:
+  - Proceed with component creation
+  - Apply appropriate ARIA labels
+ELSE:
+  - Flag for design review
+  - Create accessibility case
+
+### Audit Trail
+- Log all compliance checks
+- Record decisions
+- Generate audit report<button class="copy-btn" onclick="copyText(this)">העתק</button></div>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ═══════════ CH5: TESTING ═══════════ -->
+<section class="section" id="testing">
+<div class="container">
+    <div class="section-head">
+        <span class="material-icons-outlined">science</span>
+        <h2>פרק 5 — בדיקות ואיטרציה (Testing)</h2>
+    </div>
+    <p class="section-sub">שלוש רמות בדיקה ואיטרציה מבוססת משוב</p>
+
+    <div class="callout green" style="margin-bottom: 24px;">
+        <strong>טיפ:</strong> חדד משימה אחת לפני שמרחיב. בנה Skill שעובד מצוין על Case אחד מאתגר, ואז הרחב לכיסוי רחב יותר.
+    </div>
+
+    <!-- 3 Test Types -->
+    <div class="grid grid-3">
+        <div class="card">
+            <div class="card-icon blue"><span class="material-icons-outlined">play_circle</span></div>
+            <h3>1. בדיקות הפעלה (Triggering)</h3>
+            <p>ודא שה-Skill נטען בזמנים הנכונים:</p>
+            <div class="code-block" style="font-size: 12px;">Should trigger:
+✅ "Help me set up a design system"
+✅ "I need component documentation"
+✅ "Create specs for the new feature"
+
+Should NOT trigger:
+❌ "What's the weather?"
+❌ "Help me write Python code"
+❌ "Create a spreadsheet"<button class="copy-btn" onclick="copyText(this)">העתק</button></div>
+        </div>
+        <div class="card">
+            <div class="card-icon green"><span class="material-icons-outlined">check_circle</span></div>
+            <h3>2. בדיקות פונקציונליות</h3>
+            <p>ודא שה-Skill מייצר פלט נכון:</p>
+            <div class="code-block" style="font-size: 12px;">Test: Create component docs
+Given: Component "Button", 5 variants
+When: Skill executes workflow
+Then:
+- Docs created for all variants
+- All states documented
+- Code examples included
+- No broken links<button class="copy-btn" onclick="copyText(this)">העתק</button></div>
+        </div>
+        <div class="card">
+            <div class="card-icon purple"><span class="material-icons-outlined">compare_arrows</span></div>
+            <h3>3. השוואת ביצועים</h3>
+            <p>הוכח שה-Skill משפר תוצאות:</p>
+            <table class="tbl" style="margin-top: 10px; font-size: 13px;">
+                <thead><tr><th>מדד</th><th>בלי</th><th>עם</th></tr></thead>
+                <tbody>
+                    <tr><td>הודעות הלוך-חזור</td><td>15</td><td>2</td></tr>
+                    <tr><td>API כושלים</td><td>3</td><td>0</td></tr>
+                    <tr><td>טוקנים</td><td>12K</td><td>6K</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Iteration Signals -->
+    <h3 style="margin: 32px 0 16px; font-size: 18px;">סימנים לאיטרציה</h3>
+    <div class="grid grid-3">
+        <div class="card" style="border-top: 3px solid var(--red-600);">
+            <h3>Under-triggering</h3>
+            <p>ה-Skill לא נטען כשצריך. משתמשים מפעילים ידנית.</p>
+            <p style="margin-top: 8px;"><strong>פתרון:</strong> הוסף פירוט ל-description — כולל מילות מפתח ובמיוחד מונחים טכניים.</p>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--yellow-700);">
+            <h3>Over-triggering</h3>
+            <p>ה-Skill נטען לשאילתות לא רלוונטיות.</p>
+            <p style="margin-top: 8px;"><strong>פתרון:</strong> הוסף Negative Triggers: <code>"Do NOT use for simple data exploration"</code></p>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--blue-600);">
+            <h3>הוראות לא נשמרות</h3>
+            <p>ה-Skill נטען אבל Claude לא עוקב.</p>
+            <p style="margin-top: 8px;"><strong>פתרון:</strong> קצר את ההוראות, השתמש ב-headers ברורים, שקול סקריפטים במקום הנחיות טקסטואליות.</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ═══════════ CH6: DISTRIBUTION ═══════════ -->
+<section class="section" id="distribution" style="background: var(--surface);">
+<div class="container">
+    <div class="section-head">
+        <span class="material-icons-outlined">share</span>
+        <h2>פרק 6 — הפצה ושיתוף (Distribution)</h2>
+    </div>
+    <p class="section-sub">איך להפיץ את ה-Skill שלך — מ-GitHub ועד API</p>
+
+    <div class="grid grid-2">
+        <!-- Installation Methods -->
+        <div class="card">
+            <div class="card-icon blue"><span class="material-icons-outlined">download</span></div>
+            <h3>שיטות התקנה</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-content">
+                        <h4>הורד את תיקיית ה-Skill</h4>
+                        <p>Clone מ-GitHub או הורד ZIP</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <h4>דחוס כ-ZIP (אם צריך)</h4>
+                        <p>וודא ש-SKILL.md בתוך התיקייה</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <h4>העלה ל-Claude</h4>
+                        <p>Settings → Capabilities → Skills → Upload</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-content">
+                        <h4>בדוק שעובד</h4>
+                        <p>שאל את Claude: "When would you use the [skill name] skill?"</p>
+                    </div>
+                </div>
             </div>
-            <div class="card" style="border-right: 4px solid var(--green-600); cursor: default;">
-                <h3>🔄 עבוד באיטרציות</h3>
-                <p>אל תצפה לתוצאה מושלמת בפעם הראשונה. השתמש בתגובה של Claude כבסיס, וחדד עם Follow-up Prompts ספציפיים.</p>
-            </div>
-            <div class="card" style="border-right: 4px solid var(--yellow-600); cursor: default;">
-                <h3>📐 שלב את הידע שלך</h3>
-                <p>Claude הוא כלי, לא מחליף. הוסף את הניסיון המקצועי שלך, הכרת המשתמשים, וההבנה העסקית כדי לקבל תוצאה ייחודית.</p>
-            </div>
-            <div class="card" style="border-right: 4px solid var(--red-600); cursor: default;">
-                <h3>📋 השתמש בתבניות</h3>
-                <p>בנה ספרייה של פרומפטים שעובדים לך. התאם, שפר, ושתף עם הצוות. פרומפט טוב הוא Asset שמשתפר עם הזמן.</p>
-            </div>
-            <div class="card" style="border-right: 4px solid #7b1fa2; cursor: default;">
-                <h3>🌐 חשוב RTL מההתחלה</h3>
-                <p>כשעובדים בעברית, ודא שהפלט תומך ב-RTL. בקש מ-Claude לייצר תוכן בעברית עם התייחסות לכיווניות הממשק.</p>
-            </div>
-            <div class="card" style="border-right: 4px solid #00695c; cursor: default;">
-                <h3>⚡ אוטומציה של Repetitive Tasks</h3>
-                <p>השתמש ב-Claude למשימות חוזרות: כתיבת Alt Text, יצירת מצבי שגיאה, תרגום Copy, ותיעוד Components.</p>
+        </div>
+
+        <!-- Where to Use -->
+        <div class="card">
+            <div class="card-icon green"><span class="material-icons-outlined">devices</span></div>
+            <h3>איפה להשתמש?</h3>
+            <table class="tbl">
+                <thead><tr><th>Use Case</th><th>פלטפורמה</th></tr></thead>
+                <tbody>
+                    <tr><td>שימוש ישיר ע"י משתמשים</td><td>Claude.ai / Code</td></tr>
+                    <tr><td>בדיקות ידניות</td><td>Claude.ai / Code</td></tr>
+                    <tr><td>תהליכים אישיים</td><td>Claude.ai / Code</td></tr>
+                    <tr><td>שימוש פרוגרמטי</td><td>API</td></tr>
+                    <tr><td>פריסה בקנה מידה</td><td>API</td></tr>
+                    <tr><td>Pipelines אוטומטיים</td><td>API</td></tr>
+                </tbody>
+            </table>
+            <div class="callout" style="margin-top: 14px;">
+                <strong>ארגונים:</strong> מנהלים יכולים לפרוס Skills לכל הארגון עם עדכונים אוטומטיים וניהול מרכזי.
             </div>
         </div>
     </div>
+
+    <!-- Positioning -->
+    <h3 style="margin: 32px 0 16px; font-size: 18px;">איך לתאר את ה-Skill שלך</h3>
+    <div class="compare">
+        <div class="compare-box good">
+            <h5>✅ התמקד בתוצאות</h5>
+            <code>"The Design System skill enables
+teams to generate complete component
+documentation in seconds — instead
+of spending hours on manual docs."</code>
+        </div>
+        <div class="compare-box bad">
+            <h5>❌ טכני מדי</h5>
+            <code>"The skill is a folder containing
+YAML frontmatter and Markdown
+instructions that calls MCP tools."</code>
+        </div>
+    </div>
+</div>
+</section>
+
+<!-- ═══════════ CHECKLIST ═══════════ -->
+<section class="section" id="checklist">
+<div class="container">
+    <div class="section-head">
+        <span class="material-icons-outlined">checklist</span>
+        <h2>צ'קליסט מהיר</h2>
+    </div>
+    <p class="section-sub">רשימת בדיקה מלאה — לפני, במהלך ואחרי העלאת ה-Skill</p>
+
+    <div class="grid grid-3">
+        <div class="card" style="border-top: 3px solid var(--blue-600);">
+            <h3>לפני שמתחילים</h3>
+            <ul>
+                <li>☐ הגדרת 2-3 Use Cases</li>
+                <li>☐ זיהוי כלים (Built-in / MCP)</li>
+                <li>☐ עיון במדריך ובדוגמאות</li>
+                <li>☐ תכנון מבנה תיקיות</li>
+            </ul>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--green-600);">
+            <h3>במהלך פיתוח</h3>
+            <ul>
+                <li>☐ תיקייה ב-kebab-case</li>
+                <li>☐ SKILL.md קיים (איות מדויק)</li>
+                <li>☐ YAML עם <code>---</code> delimiters</li>
+                <li>☐ name ב-kebab-case</li>
+                <li>☐ description כולל מה + מתי</li>
+                <li>☐ בלי תגיות XML</li>
+                <li>☐ הוראות ברורות ופעולתיות</li>
+                <li>☐ טיפול בשגיאות</li>
+                <li>☐ דוגמאות</li>
+                <li>☐ References מקושרים</li>
+            </ul>
+        </div>
+        <div class="card" style="border-top: 3px solid var(--purple-600);">
+            <h3>אחרי העלאה</h3>
+            <ul>
+                <li>☐ בדיקת Trigger — ברור</li>
+                <li>☐ בדיקת Trigger — ניסוח אחר</li>
+                <li>☐ לא מופעל על נושאים אחרים</li>
+                <li>☐ בדיקות פונקציונליות עוברות</li>
+                <li>☐ אינטגרציית כלים עובדת</li>
+                <li>☐ בדיקה בשיחות אמיתיות</li>
+                <li>☐ מעקב Under/Over-triggering</li>
+                <li>☐ איסוף משוב ממשתמשים</li>
+            </ul>
+        </div>
+    </div>
+</div>
 </section>
 
 <!-- ═══════════ RESOURCES ═══════════ -->
-<section class="section" id="resources">
-    <div class="container">
-        <div class="section-header">
-            <span class="material-icons-outlined">school</span>
-            <h2>משאבים ולמידה</h2>
+<section class="section" style="background: var(--surface);">
+<div class="container">
+    <div class="section-head">
+        <span class="material-icons-outlined">menu_book</span>
+        <h2>משאבים וקישורים</h2>
+    </div>
+    <div class="grid grid-3">
+        <div class="card">
+            <div class="card-icon blue"><span class="material-icons-outlined">article</span></div>
+            <h3>תיעוד רשמי</h3>
+            <ul>
+                <li>Best Practices Guide</li>
+                <li>Skills Documentation</li>
+                <li>API Reference</li>
+                <li>MCP Documentation</li>
+            </ul>
         </div>
-        <div class="card-grid">
-            <div class="card" data-search="models comparison השוואה מודלים">
-                <div class="card-icon blue">
-                    <span class="material-icons-outlined">compare</span>
-                </div>
-                <h3>השוואת מודלים למעצבים</h3>
-                <p>Claude Opus לניתוח מעמיק ומחקר, Sonnet לעבודה יומיומית ומהירה, Haiku למשימות Copy קצרות. בחר מודל לפי המשימה.</p>
-                <div class="card-tags">
-                    <span class="tag strategy">אסטרטגיה</span>
-                </div>
-            </div>
-            <div class="card" data-search="figma plugins integration אינטגרציה">
-                <div class="card-icon green">
-                    <span class="material-icons-outlined">extension</span>
-                </div>
-                <h3>שילוב עם כלי עיצוב</h3>
-                <p>חיבור Claude ל-Figma, Framer, ו-Webflow. שימוש ב-API ליצירת Plugins מותאמים וזרימות עבודה אוטומטיות.</p>
-                <div class="card-tags">
-                    <span class="tag workflow">תהליך</span>
-                </div>
-            </div>
-            <div class="card" data-search="team collaboration צוות שיתוף">
-                <div class="card-icon yellow">
-                    <span class="material-icons-outlined">groups</span>
-                </div>
-                <h3>עבודת צוות עם AI</h3>
-                <p>שיתוף פרומפטים בצוות, בניית Prompt Library משותפת, קביעת סטנדרטים, ו-Design Reviews עם Claude.</p>
-                <div class="card-tags">
-                    <span class="tag workflow">תהליך</span>
-                    <span class="tag strategy">אסטרטגיה</span>
-                </div>
-            </div>
+        <div class="card">
+            <div class="card-icon green"><span class="material-icons-outlined">build</span></div>
+            <h3>כלים</h3>
+            <ul>
+                <li><strong>skill-creator</strong> — מובנה ב-Claude.ai, מייצר Skills מתיאורים</li>
+                <li>סקירה ושיפור: "Review this skill and suggest improvements"</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-icon purple"><span class="material-icons-outlined">folder_copy</span></div>
+            <h3>דוגמאות</h3>
+            <ul>
+                <li>Document Skills — PDF, DOCX, PPTX, XLSX</li>
+                <li>Example Skills — דפוסי עבודה שונים</li>
+                <li>Partner Skills — Asana, Atlassian, Canva, Figma, Sentry, Zapier</li>
+            </ul>
         </div>
     </div>
+</div>
 </section>
 
 <!-- ═══════════ FOOTER ═══════════ -->
 <footer class="footer">
-    <div class="footer-grid">
+    <div class="footer-inner">
         <div>
-            <h4>כלים</h4>
+            <h4>פרקים</h4>
             <ul>
-                <li><a href="#tools">חקר משתמשים</a></li>
-                <li><a href="#tools">מערכת עיצוב</a></li>
-                <li><a href="#tools">UX Writing</a></li>
-                <li><a href="#tools">בדיקות נגישות</a></li>
+                <li><a href="#fundamentals">יסודות</a></li>
+                <li><a href="#planning">תכנון ועיצוב</a></li>
+                <li><a href="#structure">מבנה טכני</a></li>
             </ul>
         </div>
         <div>
-            <h4>פרומפטים</h4>
+            <h4>המשך</h4>
             <ul>
-                <li><a href="#prompts">יצירת פרסונה</a></li>
-                <li><a href="#prompts">מסע משתמש</a></li>
-                <li><a href="#prompts">ביקורת עיצוב</a></li>
-                <li><a href="#prompts">ניתוח מתחרים</a></li>
+                <li><a href="#patterns">דפוסי עבודה</a></li>
+                <li><a href="#testing">בדיקות</a></li>
+                <li><a href="#distribution">הפצה</a></li>
             </ul>
         </div>
         <div>
-            <h4>תהליכים</h4>
+            <h4>משאבים</h4>
             <ul>
-                <li><a href="#workflows">Design Sprint</a></li>
-                <li><a href="#workflows">Design to Dev</a></li>
-                <li><a href="#workflows">Accessibility Audit</a></li>
-            </ul>
-        </div>
-        <div>
-            <h4>קישורים</h4>
-            <ul>
+                <li><a href="#checklist">צ'קליסט</a></li>
                 <li><a href="https://claude.ai" target="_blank">Claude AI</a></li>
                 <li><a href="https://docs.anthropic.com" target="_blank">Anthropic Docs</a></li>
             </ul>
         </div>
+        <div>
+            <h4>מקור</h4>
+            <ul>
+                <li><a href="#">The Complete Guide to Building Skills for Claude</a></li>
+                <li>מאת Anthropic</li>
+                <li>מותאם למעצבי מוצר</li>
+            </ul>
+        </div>
     </div>
     <div class="footer-bottom">
-        Claude for Product Designers — נבנה עם ❤️ למעצבי מוצר
+        מבוסס על "The Complete Guide to Building Skills for Claude" — מאורגן ומותאם למעצבי מוצר UX/UI
     </div>
 </footer>
 
 <!-- ═══════════ SCRIPTS ═══════════ -->
 <script>
-    // Search / Filter
-    function filterCards(query) {
-        const q = query.toLowerCase();
-        document.querySelectorAll('.card[data-search]').forEach(card => {
-            const searchText = (card.dataset.search + ' ' + card.textContent).toLowerCase();
-            card.style.display = searchText.includes(q) ? '' : 'none';
-        });
-    }
-
-    // Category Filter
-    function filterByCategory(category, btn) {
-        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
-        btn.classList.add('active');
-
-        document.querySelectorAll('#toolsGrid .card').forEach(card => {
-            if (category === 'all' || card.dataset.category === category) {
-                card.style.display = '';
-            } else {
-                card.style.display = 'none';
-            }
-        });
-    }
-
-    // Copy Prompt
-    function copyPrompt(btn) {
-        const code = btn.parentElement;
-        const text = code.textContent.replace('העתק', '').trim();
-        navigator.clipboard.writeText(text).then(() => {
-            btn.textContent = 'הועתק! ✓';
-            setTimeout(() => btn.textContent = 'העתק', 2000);
-        });
-    }
-
-    // Prompt card toggle
-    document.querySelectorAll('.prompt-card').forEach(card => {
-        card.classList.add('open');
+function handleSearch(q) {
+    q = q.toLowerCase();
+    document.querySelectorAll('.card, .accordion').forEach(el => {
+        const text = el.textContent.toLowerCase();
+        el.style.display = text.includes(q) ? '' : 'none';
     });
-</script>
+}
 
+function copyText(btn) {
+    const block = btn.parentElement;
+    const text = block.textContent.replace('העתק','').replace('הועתק! ✓','').trim();
+    navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'הועתק! ✓';
+        setTimeout(() => btn.textContent = 'העתק', 2000);
+    });
+}
+</script>
 </body>
 </html>
